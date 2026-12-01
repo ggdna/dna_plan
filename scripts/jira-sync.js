@@ -37,12 +37,22 @@ function parseArgs(argv) {
   for (let i = 1; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--write') args.write = true;
-    else if (a === '--repo') args.repo = argv[++i];
-    else if (a === '--resolved') args.resolved.push(argv[++i]);
+    else if (a === '--repo') args.repo = value(argv, i++);
+    else if (a === '--resolved') args.resolved.push(value(argv, i++));
     else if (a.startsWith('--')) fail(`Unknown option ${a}.`);
     else args.files.push(a);
   }
   return args;
+}
+
+function value(argv, i) {
+  const v = argv[i + 1];
+  if (v === undefined || v.startsWith('--')) fail(`${argv[i]} needs a value.`);
+  return v;
+}
+
+function escapeRe(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function fail(message) {
@@ -190,20 +200,21 @@ class Repo {
     fs.writeFileSync(path.join(this.root, file), text);
   }
 
+  // The markdown files that may link a story: the current quarter of
+  // every language and the READMEs; older quarters are never changed
   markdownFiles() {
     const out = [];
     const walk = (dir) => {
+      if (!fs.existsSync(path.join(this.root, dir))) return;
       for (const e of fs.readdirSync(path.join(this.root, dir), {
         withFileTypes: true,
       })) {
-        const rel = dir ? `${dir}/${e.name}` : e.name;
-        if (e.isDirectory()) {
-          if (!['.git', 'node_modules', '.dart_tool'].includes(e.name))
-            walk(rel);
-        } else if (e.name.endsWith('.md')) out.push(rel);
+        const rel = `${dir}/${e.name}`;
+        if (e.isDirectory()) walk(rel);
+        else if (e.name.endsWith('.md')) out.push(rel);
       }
     };
-    walk('pm');
+    for (const lang of this.langs) walk(`pm/${lang}/${this.quarter}`);
     for (const f of fs.readdirSync(this.root))
       if (/^README(\.[a-z]+)?\.md$/.test(f)) out.push(f);
     return out;
@@ -281,11 +292,13 @@ function statusTable(md) {
   return fields;
 }
 
+// Sets a row of the status table; null when the table has no such row
 function setStatusField(text, field, value) {
   const re = new RegExp(
-    `^(\\|\\s*${field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:\\s*\\|\\s*)(.*?)(\\s*\\|\\s*)$`,
+    `^(\\|\\s*${escapeRe(field)}:\\s*\\|\\s*)(.*?)(\\s*\\|\\s*)$`,
     'm',
   );
+  if (!re.test(text)) return null;
   return text.replace(re, (_, a, _old, c) => `${a}${value}${c}`);
 }
 
@@ -513,11 +526,10 @@ class Jira {
 function jiraSnapshot(issue, config) {
   const f = issue.fields;
   const sprints = (config.fields.sprint ? f[config.fields.sprint] ?? [] : []).map((s) => {
-    if (typeof s === 'object') return { id: s.id, name: s.name, state: s.state };
+    if (typeof s === 'object') return { id: s.id, name: s.name };
     return {
       id: Number(s.match(/id=(\d+)/)?.[1]),
       name: s.match(/name=([^,\]]*)/)?.[1],
-      state: s.match(/state=([^,\]]*)/)?.[1],
     };
   });
   return {
@@ -530,6 +542,12 @@ function jiraSnapshot(issue, config) {
       ? hash(f[config.fields.acceptanceCriteria] ?? '')
       : null,
   };
+}
+
+// The hash of a snapshot: a sprint counts by its id, so a renamed or
+// started sprint changes nothing
+function snapshotHash(snapshot) {
+  return hash({ ...snapshot, sprint: snapshot.sprint?.id ?? null });
 }
 
 // .............................................................................
@@ -554,9 +572,11 @@ function issueFields(repo, story) {
   const ac = story.sections[config.sections.acceptanceCriteria];
   if (config.fields.acceptanceCriteria) fields[config.fields.acceptanceCriteria] = toWiki(ac ?? '', link);
   else if (ac) fields.description = `h2. ${config.sections.acceptanceCriteria}\n\n${toWiki(ac, link)}\n\n${fields.description}`;
+  // No lead clears the assignee; a lead without a Jira name leaves it
   const lead = leadName(story, config);
   const jiraName = lead && repo.people()[lead];
   if (jiraName) fields.assignee = { name: jiraName };
+  else if (!lead) fields.assignee = null;
   if (config.fields.estimate) {
     const n = parseFloat((story.status[config.statusFields.estimate] ?? '').replace(',', '.'));
     if (!Number.isNaN(n)) fields[config.fields.estimate] = n;
@@ -585,22 +605,30 @@ async function compare(repo, jira) {
   const stories = repo.stories();
   const issues = await jira.labelled();
   const byKey = new Map(issues.map((i) => [i.key, i]));
+  // One round trip for all keyed stories, not one after the other
+  const keyed = stories.filter((s) => s.key);
+  const fetched = await Promise.all(
+    keyed.map(async (s) => ({
+      issue: byKey.get(s.key) ?? (await jira.issue(s.key)),
+      prop: await jira.property(s.key),
+    })),
+  );
+  const byStory = new Map(keyed.map((s, i) => [s, fetched[i]]));
   const result = [];
   for (const story of stories) {
     if (!story.key) {
       result.push({ state: 'new in repo', story });
       continue;
     }
-    const issue = byKey.get(story.key) ?? (await jira.issue(story.key));
+    const { issue, prop } = byStory.get(story);
     byKey.delete(story.key);
     if (!issue) {
       result.push({ state: 'missing in Jira', story });
       continue;
     }
-    const prop = await jira.property(story.key);
     const snapshot = jiraSnapshot(issue, repo.config);
     const repoChanged = !prop || prop.repoHash !== hash(story.text);
-    const jiraChanged = !prop || prop.jiraHash !== hash(snapshot);
+    const jiraChanged = !prop || prop.jiraHash !== snapshotHash(snapshot);
     const state = !prop
       ? 'not linked yet'
       : repoChanged && jiraChanged
@@ -700,18 +728,27 @@ async function pull(repo, jira, write) {
     if (changes.includes('sprint') && e.snapshot.sprint) updates.sprint = sprintName(e.snapshot.sprint);
     if (changes.includes('assignee') && e.snapshot.assignee && reverse[e.snapshot.assignee])
       updates.lead = reverse[e.snapshot.assignee];
+    if (!Object.keys(updates).length) continue;
+    let written = 0;
     for (const file of repo.copies(e.story.basename)) {
-      let text = repo.read(file);
+      const before = repo.read(file);
+      let text = before;
+      const set = (field, value) => {
+        const next = setStatusField(text, field, value);
+        if (next === null) console.log(`  ✗ ${file} has no row "${field}:" in its status table`);
+        else text = next;
+      };
       if (updates.sprint) {
         const old = statusTable(text)[config.statusFields.sprint] ?? '';
         const rest = old.includes(',') ? old.slice(old.indexOf(',')) : '';
-        text = setStatusField(text, config.statusFields.sprint, `${updates.sprint}${rest}`);
+        set(config.statusFields.sprint, `${updates.sprint}${rest}`);
       }
-      if (updates.lead) text = setStatusField(text, config.statusFields.lead, updates.lead);
+      if (updates.lead) set(config.statusFields.lead, updates.lead);
+      if (text === before) continue;
       repo.write(file, text);
+      written++;
     }
-    if (Object.keys(updates).length)
-      console.log(`  ✓ took over ${Object.keys(updates).join(' and ')} into ${repo.copies(e.story.basename).length} file(s)`);
+    console.log(`  ✓ took over ${Object.keys(updates).join(' and ')} into ${written} file(s)`);
   }
   if (relevant.length)
     console.log(
@@ -734,12 +771,12 @@ function renumber(repo, story, key) {
   for (const file of repo.copies(story.basename)) {
     let text = repo.read(file);
     text = text.replace(/^# [^:]+: /, `# ${key}: `);
-    text = setStatusField(text, config.statusFields.jira, `[${key}](${browse})`);
+    text = setStatusField(text, config.statusFields.jira, `[${key}](${browse})`) ?? text;
     repo.write(file, text);
     fs.renameSync(path.join(repo.root, file), path.join(repo.root, path.posix.dirname(file), newBase));
   }
-  const num = story.number.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const old = story.basename.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const num = escapeRe(story.number);
+  const old = escapeRe(story.basename);
   for (const file of repo.markdownFiles()) {
     const text = repo.read(file);
     if (!text.includes(story.basename)) continue;
@@ -775,7 +812,7 @@ async function sendStory(repo, jira, story, issueKey) {
     repo: config.repoUrl,
     path: story.file,
     repoHash: hash(repo.read(story.file)),
-    jiraHash: hash(snapshot),
+    jiraHash: snapshotHash(snapshot),
     jira: snapshot,
     syncedAt: new Date().toISOString(),
   });
@@ -787,12 +824,15 @@ async function push(repo, jira, args) {
   const { config } = repo;
   const wanted = args.files.map((f) => path.posix.basename(posix(f)));
   const resolved = args.resolved.map((f) => path.posix.basename(posix(f)));
+  // Named files and resolved stories only; without any, everything that
+  // is new or changed in the repo
+  const named = [...wanted, ...resolved];
   const selected = entries.filter((e) => {
     if (!e.story) return false;
-    if (wanted.length) return wanted.includes(e.story.basename) || resolved.includes(e.story.basename);
-    return ['new in repo', 'changed in repo'].includes(e.state) || resolved.includes(e.story.basename);
+    if (named.length) return named.includes(e.story.basename);
+    return ['new in repo', 'changed in repo'].includes(e.state);
   });
-  for (const w of [...wanted, ...resolved])
+  for (const w of named)
     if (!entries.some((e) => e.story?.basename === w)) fail(`${w} is not a story of ${repo.storiesDir()}.`);
   if (!selected.length) {
     console.log('Nothing to push.');
