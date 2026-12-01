@@ -58,6 +58,9 @@ root
 | | | | |-anna.md
 | | | |-requirements
 | | | | |-results.md
+| | | |-stories
+| | | | |-000-index.md
+| | | | |-abc-7-anna-sees-the-results.md
 | | | |-team
 | | | | |-people.md
 | | | | |-roles.md
@@ -68,6 +71,7 @@ root
 | |-de
 | | |-2026-Q3
 | | | |-...
+|-jira.jsonc
 |-README.md
 |-README.de.md
 ```
@@ -86,6 +90,8 @@ root
   see [Start a quarter](#start-a-quarter)
 - `doc/<lang>/guides` and `doc/<lang>/templates` come from the DNA layers;
   never edit them
+- `jira.jsonc` — the settings of the Jira sync, only in a repo that
+  syncs its stories
 - `README.md` names the project and links to the current quarter, its
   active goals and its requirements
 - `architecture` — the target picture of the system: `architecture.md`
@@ -109,6 +115,9 @@ root
   [Report to the people](#report-to-the-people)
 - `requirements` — what the product must do or be; one file per area,
   see below
+- `stories` — one file per user story, `000-index.md` lists them;
+  only stories go to Jira, see
+  [Sync the stories with Jira](#sync-the-stories-with-jira)
 - `team` — who works on the project and in which roles, see
   [Know the team](#know-the-team)
 - `tickets` — one plan file per ticket
@@ -384,6 +393,21 @@ root
   key to the person by their areas, fills one sprint by the estimates and
   writes the file
 - The person is assigned at export time only, never in the ticket file
+- A repo that syncs its stories with Jira, it has `jira.jsonc`,
+  exports no tickets: only stories go to Jira
+
+## @jira-sync Sync the stories with Jira
+
+- Only user stories go to Jira; tickets stay in the repo, and a story
+  links its tickets
+- The [Jira sync guide](jira-sync-guide.md) says how,
+  `/gg-plan-jira-sync` runs it: it shows what is new or changed on each
+  side, works the Jira changes into the stories, lets the Product Owner
+  approve what goes to Jira and pushes it with `scripts/jira-sync.js`
+- The Product Owner or the project lead runs the sync, never a
+  developer
+- A new story gets the key Jira gives it in its file name, its title
+  line and every link to it
 
 ## @layers Use the design layers
 

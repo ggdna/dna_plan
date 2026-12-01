@@ -26,5 +26,9 @@ planning rules are in `doc/en/guides/pm-repo-guide.md`. When you plan in one:
   the user asks what to tell someone, offer `/gg-plan-report`; when they
   want tickets in Jira or plan the next sprint of a person, offer
   `/gg-plan-jira-export`
+- A repo with `jira.jsonc` syncs its user stories with Jira: only stories
+  go to Jira, tickets stay in the repo. When the user wants stories in
+  Jira or the changes from Jira, offer `/gg-plan-jira-sync`, and never
+  export tickets there
 
 `/gg-plan-intro` lists the planning skills and says which one comes next.

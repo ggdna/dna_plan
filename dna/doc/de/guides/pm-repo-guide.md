@@ -59,6 +59,9 @@ root
 | | | | |-anna.md
 | | | |-requirements
 | | | | |-results.md
+| | | |-stories
+| | | | |-000-index.md
+| | | | |-abc-7-anna-sees-the-results.md
 | | | |-team
 | | | | |-people.md
 | | | | |-roles.md
@@ -69,6 +72,7 @@ root
 | |-de
 | | |-2026-Q3
 | | | |-...
+|-jira.jsonc
 |-README.md
 |-README.de.md
 ```
@@ -87,6 +91,8 @@ root
   [Ein Quartal beginnen](#start-a-quarter)
 - `doc/<lang>/guides` und `doc/<lang>/templates` kommen aus den
   DNA-Schichten; bearbeite sie nie
+- `jira.jsonc` — die Einstellungen des Jira-Syncs, nur in einem Repo,
+  das seine Stories abgleicht
 - `README.md` nennt das Projekt und verlinkt das aktuelle Quartal, seine
   aktiven Ziele und seine Anforderungen
 - `architecture` — das Zielbild des Systems: `architecture.md` plus
@@ -113,6 +119,9 @@ root
   sind, siehe [Den Menschen berichten](#report-to-the-people)
 - `requirements` — was das Produkt tun oder sein muss; eine Datei pro
   Bereich, siehe unten
+- `stories` — eine Datei pro User Story, `000-index.md` listet sie
+  auf; nur Stories gehen nach Jira, siehe
+  [Die Stories mit Jira abgleichen](#sync-the-stories-with-jira)
 - `team` — wer am Projekt arbeitet und in welchen Rollen, siehe
   [Das Team kennen](#know-the-team)
 - `tickets` — eine Plan-Datei pro Ticket
@@ -406,6 +415,22 @@ root
   anhand der Schätzungen und schreibt die Datei
 - Die Person wird nur zum Zeitpunkt des Exports zugewiesen, nie in der
   Ticket-Datei
+- Ein Repo, das seine Stories mit Jira abgleicht, es hat `jira.jsonc`,
+  exportiert keine Tickets: Nur Stories gehen nach Jira
+
+## @jira-sync Die Stories mit Jira abgleichen <a id="sync-the-stories-with-jira"></a>
+
+- Nur User Stories gehen nach Jira; Tickets bleiben im Repo, und eine
+  Story verlinkt ihre Tickets
+- Der [Leitfaden Jira-Sync](jira-sync-guide.md) sagt, wie,
+  `/gg-plan-jira-sync` führt ihn aus: Er zeigt, was auf jeder Seite neu
+  ist oder sich geändert hat, arbeitet die Änderungen aus Jira in die
+  Stories ein, lässt den Product Owner freigeben, was nach Jira geht, und
+  überträgt es mit `scripts/jira-sync.js`
+- Den Sync startet der Product Owner oder die Projektleitung, nie ein
+  Entwickler
+- Eine neue Story bekommt den Schlüssel, den Jira ihr gibt, in ihren
+  Dateinamen, ihre Titelzeile und jeden Link auf sie
 
 ## @layers Die Design-Schichten nutzen <a id="use-the-design-layers"></a>
 

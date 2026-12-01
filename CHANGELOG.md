@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Sync the user stories of a PM repo with Jira in both directions:
+  `scripts/jira-sync.js` (status, pull, push), the skill
+  `/gg-plan-jira-sync`, the Jira sync guide and the settings file
+  `jira.jsonc`; only stories go to Jira, tickets stay in the repo
+- Name the folder `stories` and `jira.jsonc` in the PM repo guide; a repo
+  that syncs its stories exports no tickets
+
 ## 3.5.0 - 2026-11-27
 
 - Leave the targets of markdown links to the link rewrite when rewriting
