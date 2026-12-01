@@ -125,7 +125,7 @@ class _FakeJira {
     if (sub == null && req.method == 'PUT') {
       final f = (input as Map)['fields'] as Map? ?? {};
       for (final e in f.entries) {
-        fields(key)[e.key as String] = e.key == 'assignee'
+        fields(key)[e.key as String] = e.key == 'assignee' && e.value != null
             ? {'name': (e.value as Map)['name']}
             : e.value;
       }
@@ -315,8 +315,12 @@ void main() {
         _read('pm/en/2026-Q4/tickets/003-build-the-list.md'),
         contains('[ABC-10](../stories/$_annaNew)'),
       );
-      // The older quarter stays as it is
+      // The older quarter stays as it is, even where it links the story
       expect(_exists('pm/de/2026-Q3/stories/001-old-story.md'), isTrue);
+      expect(
+        _read('pm/de/2026-Q3/stories/000-index.md'),
+        contains('[Anna]($_anna)'),
+      );
 
       final (_, status) = await _run(['status']);
       expect(status, matches(RegExp(r'in sync\s+ABC-10')));
@@ -383,6 +387,56 @@ void main() {
       expect(status2, matches(RegExp(r'in sync\s+ABC-10')));
     });
 
+    test('push with --resolved sends the resolved story only', () async {
+      jira.fields('ABC-7')['labels'] = <String>[];
+      final (code, out) = await _run(['push', '--resolved', _ben, '--write']);
+      expect(code, 0, reason: out);
+      expect(out, contains('✓ updated ABC-7'));
+      expect(out, isNot(contains('created')));
+      expect(jira.issues.keys, isNot(contains('ABC-10')));
+      expect(_exists('$_de/$_anna'), isTrue);
+    });
+
+    test('a started or renamed sprint changes nothing', () async {
+      await _run(['push', '--write']);
+      jira.fields('ABC-10')['customfield_200'] = [
+        'com.atlassian.greenhopper.service.sprint.Sprint@2[id=42,'
+            'rapidViewId=313,state=ACTIVE,name=MM Sprint,goal=]',
+      ];
+      final (_, status) = await _run(['status']);
+      expect(status, matches(RegExp(r'in sync\s+ABC-10')));
+    });
+
+    test('a story without a lead unassigns the issue', () async {
+      await _run(['push', '--write']);
+      expect(jira.fields('ABC-10')['assignee'], {'name': 'anna'});
+      for (final dir in [_de, _en]) {
+        final file = File('${repo.path}/$dir/$_annaNew');
+        file.writeAsStringSync(
+          file.readAsStringSync().replaceFirst(
+            RegExp(r'Lead:(\s*)\| Anna'),
+            'Lead: | offen',
+          ),
+        );
+      }
+      final (code, out) = await _run(['push', '--write']);
+      expect(code, 0, reason: out);
+      expect(jira.fields('ABC-10')['assignee'], isNull);
+    });
+
+    test('pull --write reports a copy without the row', () async {
+      await _run(['push', '--write']);
+      final en = File('${repo.path}/$_en/$_annaNew');
+      en.writeAsStringSync(
+        en.readAsStringSync().replaceFirst(RegExp(r'\|\s*Sprint:.*\n'), ''),
+      );
+      jira.setSprint('ABC-10', 55, 'Sprint ABC-2026-51/52');
+      final (code, out) = await _run(['pull', '--write']);
+      expect(code, 0, reason: out);
+      expect(out, contains('has no row "Sprint:"'));
+      expect(out, contains('✓ took over sprint into 1 file(s)'));
+    });
+
     test('push moves the Jira status along the workflow', () async {
       await _run(['push', '--write']);
       for (final dir in [_de, _en]) {
@@ -438,6 +492,12 @@ void main() {
       final (code2, out2) = await _run(['status'], token: 'wrong');
       expect(code2, 1);
       expect(out2, contains('✗ Jira rejected the token (401)'));
+    });
+
+    test('says when an option misses its value', () async {
+      final (code, out) = await _run(['push', '--write', '--resolved']);
+      expect(code, 1);
+      expect(out, contains('✗ --resolved needs a value.'));
     });
 
     test('says what to do when jira.jsonc is missing', () async {
