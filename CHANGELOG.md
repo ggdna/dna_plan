@@ -1,29 +1,38 @@
 # Changelog
 
+## 4.1.0 - 2026-12-02
+
+- Sync the user stories of a PM repo with Jira in both directions:
+`scripts/jira-sync.js` (status, pull, push), the skill
+`/gg-plan-jira-sync`, the Jira sync guide and the settings file
+`jira.jsonc`; only stories go to Jira, tickets stay in the repo
+- Name the folder `stories` and `jira.jsonc` in the PM repo guide; a repo
+that syncs its stories exports no tickets
+
 ## 3.5.0 - 2026-11-27
 
 - Leave the targets of markdown links to the link rewrite when rewriting
-  paths in markdown text
+paths in markdown text
 
 ## 3.4.0 - 2026-11-27
 
 - Point links to a folder whose files moved apart, like doc/de with only
-  blog posts, to the folder they landed in
+blog posts, to the folder they landed in
 
 ## 3.3.0 - 2026-11-27
 
 - Rewrite paths named in the text of markdown files, like CLAUDE.md, when
-  migrating; leave the files the DNA generated to the DNA
+migrating; leave the files the DNA generated to the DNA
 
 ## 3.2.0 - 2026-11-27
 
 - Rewrite the paths of moved files and folders in code and config files
-  when migrating the doc structure
+when migrating the doc structure
 
 ## 3.1.0 - 2026-11-27
 
 - Keep only the blog of a code repo in pm/ when migrating: loose
-  architecture, decisions and other planning folders stay in doc/<lang>/
+architecture, decisions and other planning folders stay in doc/<lang>/
 - Document that quarter folders move to pm/ in every repo
 
 ## 3.0.1 - 2026-11-26

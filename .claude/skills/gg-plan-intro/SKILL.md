@@ -15,6 +15,8 @@ is planned.
   date
 - `/gg-plan-jira-export` — exports the next tickets of one person, one
   sprint's worth, as a CSV file for Jira
+- `/gg-plan-jira-sync` — syncs the user stories with Jira in both
+  directions; the Product Owner or the project lead runs it
 - `/gg-plan-report` — collects what each person needs to hear into their
   quarterly report, as points to tick off
 
@@ -36,8 +38,10 @@ next step:
 - Requirements, no schedule, and the user wants a time plan or names a
   target date → `/gg-plan-schedule`
 - Requirements accepted → plan the tickets
-- Planned tickets without a Jira key, and the team works in Jira →
-  `/gg-plan-jira-export`
+- The repo has `jira.jsonc` and stories that are new or changed, or the
+  user wants the changes from Jira → `/gg-plan-jira-sync`
+- Planned tickets without a Jira key, the team works in Jira, and the
+  repo has no `jira.jsonc` → `/gg-plan-jira-export`
 - Changes since the newest report point, or no report for the current
   quarter yet → `/gg-plan-report`
 
