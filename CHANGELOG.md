@@ -1,5 +1,7 @@
 # Changelog
 
+## 4.2.0 - 2026-12-06
+
 ## 4.1.0 - 2026-12-02
 
 - Sync the user stories of a PM repo with Jira in both directions:
