@@ -75,6 +75,9 @@ void main() {
         contains('[races](../../2026-Q3/topics/races.md)'),
       );
       expect(read('README.md'), contains('(pm/en/2026-Q4/topics/timing.md)'));
+
+      // A link to a folder that stays keeps its target
+      expect(read('README.md'), contains('[pm/en](pm/en)'));
     });
 
     test('changes nothing on a second run', () {
