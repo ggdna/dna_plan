@@ -42,11 +42,8 @@ root
 | | | |-bugs
 | | | |-charts
 | | | | |-schedule.md
-| | | |-concepts
-| | | | |-decisions
-| | | | | |-000-index.md
-| | | | |-topics
-| | | | |-ux
+| | | |-decisions
+| | | | |-000-index.md
 | | | |-exports
 | | | | |-2026-09-10-anna-sprint.csv
 | | | |-goals
@@ -66,6 +63,8 @@ root
 | | | | |-roles.md
 | | | |-tickets
 | | | | |-2026-09-10-cdm-1317-infrastructure-discovery-server.md
+| | | |-topics
+| | | |-ux
 | | |-2026-Q4
 | | | |-...
 | |-de
@@ -101,8 +100,8 @@ root
 - `bugs` — one file per bug; a bug turns into a ticket once it is planned
 - `charts` — the time plan `schedule.md` and every other chart of the
   quarter, see [Draw charts](#draw-charts)
-- `concepts` — what the product is and why: `topics`, `decisions` and
-  `ux`, see below
+- `decisions` — one file per decision, `000-index.md` lists them, see
+  [Write topics, decisions and ux](#write-topics-decisions-and-ux)
 - `exports` — CSV files of tickets for Jira, see
   [Export tickets to Jira](#export-tickets-to-jira)
 - `goals` — what the project wants to achieve and for whom; one file per
@@ -121,6 +120,9 @@ root
 - `team` — who works on the project and in which roles, see
   [Know the team](#know-the-team)
 - `tickets` — one plan file per ticket
+- `topics` — one file per product topic: the problem space, see below
+- `ux` — the accepted statements about the product's surface and flows,
+  see below
 - Planning files that span the quarter, such as `plan.md`,
   `next-steps.md` or `milestones.md`, lie at the top of the quarter folder
   and are copied into the next quarter while they hold
@@ -272,8 +274,10 @@ root
   neither in `team` nor anywhere else. When the user offers one, ask
   for the git user name or the Jira account instead
 
-## @concepts Fill the concepts folder
+## @concepts Write topics, decisions and ux
 
+- They lie directly in the quarter folder, next to `architecture`,
+  `blog` and `bugs`; there is no `concepts` folder
 - `topics` — one file per product topic: evidence, use cases, user needs,
   what was tried and what holds; the place for problem-space knowledge
 - `decisions` — one file per decision, `<area>-<nnn>.md`, e.g.
@@ -336,7 +340,7 @@ root
 - `Participants` — the first names of `team/people.md`, plus guests by
   role; never contact data
 - `Decisions` — one line per decision; a decision that shapes the product
-  also gets its own file in `concepts/decisions`
+  also gets its own file in `decisions`
 - `Tasks` — one checkbox per task with the first name of the person who
   does it
 - Turn tasks that change the product into tickets; link the ticket from
@@ -420,12 +424,12 @@ root
 
 | Layer                                     | Lands in                      |
 | ----------------------------------------- | ----------------------------- |
-| Observed behaviour, domain, user needs    | `concepts/topics`             |
+| Observed behaviour, domain, user needs    | `topics`                      |
 | Product strategy                          | `goals`                       |
 | What the needs and the strategy commit to | `requirements`                |
-| Conceptual model, interaction flow        | `concepts/ux`, `architecture` |
-| Surface                                   | `concepts/ux`                 |
-| Every decision made on the way            | `concepts/decisions`          |
+| Conceptual model, interaction flow        | `ux`, `architecture`          |
+| Surface                                   | `ux`                          |
+| Every decision made on the way            | `decisions`                   |
 
 - Do not plan a ticket on a layer whose foundations are weak; plan the
   foundation first, or say plainly that the ticket is a bet
@@ -508,8 +512,8 @@ Copy what still holds from the previous quarter:
 | `requirements`       | per area, the requirements not `done`/`dropped` |
 | `team`               | everything                                      |
 | `architecture`       | everything                                      |
-| `concepts/ux`        | everything                                      |
-| `concepts/decisions` | `000-index.md` without the superseded decisions |
+| `ux`                 | everything                                      |
+| `decisions`          | `000-index.md` without the superseded decisions |
 | `charts/schedule.md` | the tickets not `done`, a fresh `History`       |
 | `reports`            | the open points, by `/gg-plan-report`           |
 
@@ -522,7 +526,7 @@ Leave the rest where it was written: topics, decision files, finished
 tickets, blog posts, meetings, prompts, exports and the charts other than
 the schedule. The new quarter starts without
 them and links to them in the older quarter, e.g.
-`../../2026-Q4/concepts/decisions/design-001.md`.
+`../../2026-Q4/decisions/design-001.md`.
 
 - Fix the links of the copied and moved files: links inside the quarter
   stay as they are, links to what stayed behind point into the older

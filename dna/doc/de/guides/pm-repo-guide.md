@@ -43,11 +43,8 @@ root
 | | | |-bugs
 | | | |-charts
 | | | | |-schedule.md
-| | | |-concepts
-| | | | |-decisions
-| | | | | |-000-index.md
-| | | | |-topics
-| | | | |-ux
+| | | |-decisions
+| | | | |-000-index.md
 | | | |-exports
 | | | | |-2026-09-10-anna-sprint.csv
 | | | |-goals
@@ -67,6 +64,8 @@ root
 | | | | |-roles.md
 | | | |-tickets
 | | | | |-2026-09-10-cdm-1317-infrastructure-discovery-server.md
+| | | |-topics
+| | | |-ux
 | | |-2026-Q4
 | | | |-...
 | |-de
@@ -104,8 +103,8 @@ root
   wird
 - `charts` — der Zeitplan `schedule.md` und jedes andere Diagramm des
   Quartals, siehe [Diagramme zeichnen](#draw-charts)
-- `concepts` — was das Produkt ist und warum: `topics`, `decisions` und
-  `ux`, siehe unten
+- `decisions` — eine Datei pro Entscheidung, `000-index.md` listet sie,
+  siehe [Topics, Entscheidungen und UX schreiben](#write-topics-decisions-and-ux)
 - `exports` — CSV-Dateien mit Tickets für Jira, siehe
   [Tickets nach Jira exportieren](#export-tickets-to-jira)
 - `goals` — was das Projekt erreichen will und für wen; eine Datei pro
@@ -125,6 +124,9 @@ root
 - `team` — wer am Projekt arbeitet und in welchen Rollen, siehe
   [Das Team kennen](#know-the-team)
 - `tickets` — eine Plan-Datei pro Ticket
+- `topics` — eine Datei pro Produktthema: der Problemraum, siehe unten
+- `ux` — die akzeptierten Aussagen über Oberfläche und Abläufe des
+  Produkts, siehe unten
 - Planungsdateien, die das ganze Quartal betreffen, etwa `plan.md`,
   `next-steps.md` oder `milestones.md`, liegen oben im Quartalsordner und
   werden ins nächste Quartal kopiert, solange sie gelten
@@ -285,8 +287,10 @@ root
   in `team` noch sonst wohin. Bietet der Nutzer eine an, frage stattdessen
   nach dem Git-Benutzernamen oder dem Jira-Konto
 
-## @concepts Den Ordner concepts füllen <a id="fill-the-concepts-folder"></a>
+## @concepts Topics, Entscheidungen und UX schreiben <a id="write-topics-decisions-and-ux"></a>
 
+- Sie liegen direkt im Quartalsordner, neben `architecture`, `blog` und
+  `bugs`; einen Ordner `concepts` gibt es nicht
 - `topics` — eine Datei pro Produktthema: Belege, Anwendungsfälle,
   Nutzerbedürfnisse, was versucht wurde und was gilt; der Ort für Wissen
   über den Problemraum
@@ -354,7 +358,7 @@ root
   Rolle; nie Kontaktdaten
 - `Decisions` — eine Zeile pro Entscheidung; eine Entscheidung, die das
   Produkt prägt, bekommt zusätzlich eine eigene Datei in
-  `concepts/decisions`
+  `decisions`
 - `Tasks` — eine Checkbox pro Aufgabe mit dem Vornamen der Person, die sie
   erledigt
 - Mache aus Aufgaben, die das Produkt ändern, Tickets; verlinke das Ticket
@@ -444,12 +448,12 @@ root
 
 | Schicht                                           | Landet in                     |
 | ------------------------------------------------- | ----------------------------- |
-| Beobachtetes Verhalten, Domäne, Nutzerbedürfnisse | `concepts/topics`             |
+| Beobachtetes Verhalten, Domäne, Nutzerbedürfnisse | `topics`                      |
 | Produktstrategie                                  | `goals`                       |
 | Wozu Bedürfnisse und Strategie verpflichten       | `requirements`                |
-| Konzeptmodell, Interaktionsablauf                 | `concepts/ux`, `architecture` |
-| Oberfläche                                        | `concepts/ux`                 |
-| Jede Entscheidung auf dem Weg                     | `concepts/decisions`          |
+| Konzeptmodell, Interaktionsablauf                 | `ux`, `architecture`          |
+| Oberfläche                                        | `ux`                          |
+| Jede Entscheidung auf dem Weg                     | `decisions`                   |
 
 - Plane kein Ticket auf einer Schicht, deren Fundament schwach ist; plane
   zuerst das Fundament oder sage klar, dass das Ticket eine Wette ist
@@ -537,8 +541,8 @@ Kopiere, was aus dem Vorquartal noch gilt:
 | `requirements`       | pro Bereich die Anforderungen nicht `done`/`dropped` |
 | `team`               | alles                                                |
 | `architecture`       | alles                                                |
-| `concepts/ux`        | alles                                                |
-| `concepts/decisions` | `000-index.md` ohne die abgelösten Entscheidungen    |
+| `ux`                 | alles                                                |
+| `decisions`          | `000-index.md` ohne die abgelösten Entscheidungen    |
 | `charts/schedule.md` | die Tickets nicht `done`, eine frische `History`     |
 | `reports`            | die offenen Punkte, per `/gg-plan-report`            |
 
@@ -552,7 +556,7 @@ Lass den Rest, wo er geschrieben wurde: Themen, Entscheidungsdateien,
 abgeschlossene Tickets, Blog-Beiträge, Besprechungen, Prompts, Exporte und
 die Diagramme außer dem Zeitplan. Das neue Quartal beginnt ohne sie und
 verlinkt sie im älteren Quartal, z. B.
-`../../2026-Q4/concepts/decisions/design-001.md`.
+`../../2026-Q4/decisions/design-001.md`.
 
 - Korrigiere die Links der kopierten und verschobenen Dateien: Links
   innerhalb des Quartals bleiben, wie sie sind, Links auf das
