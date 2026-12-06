@@ -623,6 +623,9 @@ String _mapTarget(String target, String oldPath, String newPath) {
 String _mapPath(String oldAbs) {
   final direct = _moves[oldAbs];
   if (direct != null) return direct;
+  // A folder that is still there after the move kept files of its own, like
+  // `pm/de` whose quarter only moved its concepts up: the link stays.
+  if (!_dryRun && Directory('$_root/$oldAbs').existsSync()) return oldAbs;
   // A folder: the common new folder of the files below it. A file that kept
   // its path below the folder gives the folder's new place; one that moved
   // elsewhere, like a blog post into a quarter, gives the folder it landed
