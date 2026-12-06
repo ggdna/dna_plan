@@ -14,8 +14,9 @@
 // `doc/de/<yyyy>-Q<n>` to `pm/de/…`. Planning folders that lay next to the
 // quarters (goals, requirements, team, blog, …) move into a quarter: the blog
 // by the date of each post, the rest into the newest quarter. Inside a
-// quarter loose `decisions`, `topics` and `ux` move into `concepts/` and
-// `schedule.md` moves to `charts/`. Everything else of `doc` moves to
+// quarter `decisions`, `topics` and `ux` lie directly in the quarter folder:
+// the ones of a `concepts/` folder move up one level, also in quarters that
+// are in `pm/<lang>/` already, and `schedule.md` moves to `charts/`. Everything else of `doc` moves to
 // `doc/<lang>/`; `doc/guides` and `doc/templates` belong to the DNA and are
 // left alone. Relative markdown links are rewritten, and the run fails when
 // it turns a working link into a dead one. Paths to moved files and folders
@@ -134,8 +135,9 @@ void main(List<String> args) {
   _isPmRepo =
       args.contains('--pm') ||
       (!args.contains('--code') && RegExp(r'[_-]pm$').hasMatch(_base(_root)));
-  if (!Directory('$_root/doc').existsSync()) {
-    print('No doc folder — nothing to do.');
+  if (!Directory('$_root/doc').existsSync() &&
+      !Directory('$_root/pm').existsSync()) {
+    print('No doc or pm folder — nothing to do.');
     return;
   }
 
@@ -148,6 +150,7 @@ void main(List<String> args) {
     if (_isLang(name) && name != 'en') _planLanguage(name, dir);
   }
   _planFile('doc/ticket-counter.json', 'pm/ticket-counter.json');
+  _planPmQuarters();
 
   // Remove no-op moves and detect collisions.
   _moves.removeWhere((from, to) => from == to);
@@ -193,6 +196,7 @@ void main(List<String> args) {
     File('$_root/${e.key}').renameSync(target.path);
   }
   _removeEmptyDirs('doc');
+  _removeEmptyDirs('pm');
 
   // Rewrite the links of every markdown file at its new location.
   var rewritten = 0;
@@ -294,10 +298,13 @@ Map<String, String> _pathMap() {
       ? (String d) => _files(d).any((f) => !_moves.containsKey(f))
       : (String d) => Directory('$_root/$d').existsSync();
   // A folder that moves into a quarter is left out: code that builds paths
-  // below it would put new files into that one quarter forever.
+  // below it would put new files into that one quarter forever. A folder
+  // that moves within `pm/` stays in its quarter and counts.
   return {
     for (final e in dirs.entries)
-      if (e.value != null && !e.value!.startsWith('pm/') && !stillThere(e.key))
+      if (e.value != null &&
+          (!e.value!.startsWith('pm/') || e.key.startsWith('pm/')) &&
+          !stillThere(e.key))
         e.key: e.value!,
     ..._moves,
   };
@@ -426,13 +433,36 @@ void _planLanguage(String lang, String base) {
   }
 }
 
+/// Folders that lie directly in a quarter, not in `concepts/`.
+const _conceptKinds = {'decisions', 'topics', 'ux'};
+
 /// Maps a path inside a quarter to its place in the new quarter layout:
-/// decisions, topics and ux live in `concepts/`, the schedule in `charts/`.
+/// decisions, topics and ux lie directly in the quarter, the schedule in
+/// `charts/`.
 String _inQuarter(String rest) {
-  final first = rest.split('/').first;
-  if ({'decisions', 'topics', 'ux'}.contains(first)) return 'concepts/$rest';
+  final parts = rest.split('/');
+  if (parts.length > 2 &&
+      parts.first == 'concepts' &&
+      _conceptKinds.contains(parts[1])) {
+    return parts.sublist(1).join('/');
+  }
   if (rest == 'schedule.md') return 'charts/schedule.md';
   return rest;
+}
+
+/// Moves `concepts/decisions`, `concepts/topics` and `concepts/ux` of the
+/// quarters in `pm/<lang>/` up into their quarter folder.
+void _planPmQuarters() {
+  for (final langDir in _subDirs('pm')) {
+    if (!_isLang(_base(langDir))) continue;
+    for (final quarterDir in _subDirs(langDir)) {
+      if (!_quarterRe.hasMatch(_base(quarterDir))) continue;
+      for (final f in _files('$quarterDir/concepts')) {
+        final rest = f.substring('$quarterDir/'.length);
+        _planFile(f, '$quarterDir/${_inQuarter(rest)}');
+      }
+    }
+  }
 }
 
 /// The quarter a loose file goes to: a file below a quarter folder stays in

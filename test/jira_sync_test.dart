@@ -92,9 +92,9 @@ class _FakeJira {
     }
 
     if (req.method == 'GET' && path == '/search') {
-      final label = RegExp(
-        r'labels = "([^"]+)"',
-      ).firstMatch(req.uri.queryParameters['jql']!)!.group(1);
+      final label = RegExp(r'labels = "([^"]+)"')
+          .firstMatch(req.uri.queryParameters['jql']!)!
+          .group(1);
       final found = issues.values
           .where((i) => (i['fields']['labels'] as List).contains(label))
           .toList();
@@ -112,9 +112,8 @@ class _FakeJira {
       return send({'key': key, 'id': '1'}, 201);
     }
 
-    final m = RegExp(
-      r'^/issue/([A-Z]+-\d+)(/[a-z]+)?(/pmRepo)?$',
-    ).firstMatch(path);
+    final m = RegExp(r'^/issue/([A-Z]+-\d+)(/[a-z]+)?(/pmRepo)?$')
+        .firstMatch(path);
     if (m == null) return send({'error': 'unknown $path'}, 400);
     final key = m.group(1)!;
     final sub = m.group(2);
@@ -173,7 +172,10 @@ class _FakeJira {
 late _FakeJira jira;
 late Directory repo;
 
-Future<(int, String)> _run(List<String> args, {String? token = 'secret'}) async {
+Future<(int, String)> _run(
+  List<String> args, {
+  String? token = 'secret',
+}) async {
   final result = await Process.run(
     'node',
     [_script, ...args],
@@ -274,9 +276,15 @@ void main() {
         '* ☑ Die Liste lädt in 2 Sekunden',
       );
       final description = f['description'] as String;
-      expect(description, startsWith('h2. Story\n\n{quote}Anna, [Zeitnehmerin|'));
+      expect(
+        description,
+        startsWith('h2. Story\n\n{quote}Anna, [Zeitnehmerin|'),
+      );
       expect(description, contains('team/roles.md&version=GBmain'));
-      expect(description, contains('h2. Noch nicht\n\n* Noch kein Export als {{PDF}}'));
+      expect(
+        description,
+        contains('h2. Noch nicht\n\n* Noch kein Export als {{PDF}}'),
+      );
       expect(description, contains('||Ticket||Titel||Lead||'));
       expect(description, isNot(contains('DoR')));
       expect(description, isNot(contains('Status')));
@@ -326,36 +334,38 @@ void main() {
       expect(status, matches(RegExp(r'in sync\s+ABC-10')));
     });
 
-    test('pull shows the changes in Jira and takes over sprint and lead',
-        () async {
-      await _run(['push', '--write']);
-      jira.setSprint('ABC-10', 55, 'Sprint ABC-2026-51/52');
-      jira.fields('ABC-10')['assignee'] = {'name': 'ben'};
-      jira.fields('ABC-10')['description'] =
-          '<div class="je_html"><p>Anna braucht <strong>alle</strong> '
-          'Läufer.</p></div>';
+    test(
+      'pull shows the changes in Jira and takes over sprint and lead',
+      () async {
+        await _run(['push', '--write']);
+        jira.setSprint('ABC-10', 55, 'Sprint ABC-2026-51/52');
+        jira.fields('ABC-10')['assignee'] = {'name': 'ben'};
+        jira.fields('ABC-10')['description'] =
+            '<div class="je_html"><p>Anna braucht <strong>alle</strong> '
+            'Läufer.</p></div>';
 
-      final (_, status) = await _run(['status']);
-      expect(status, matches(RegExp(r'changed in Jira\s+ABC-10')));
+        final (_, status) = await _run(['status']);
+        expect(status, matches(RegExp(r'changed in Jira\s+ABC-10')));
 
-      final (code, out) = await _run(['pull']);
-      expect(code, 0, reason: out);
-      expect(out, contains('sprint: MM → ABC-2026-51/52'));
-      expect(out, contains('assignee: anna → ben'));
-      expect(out, contains('Anna braucht **alle** Läufer.'));
-      expect(_read('$_de/$_annaNew'), matches(_field('Lead', 'Anna')));
+        final (code, out) = await _run(['pull']);
+        expect(code, 0, reason: out);
+        expect(out, contains('sprint: MM → ABC-2026-51/52'));
+        expect(out, contains('assignee: anna → ben'));
+        expect(out, contains('Anna braucht **alle** Läufer.'));
+        expect(_read('$_de/$_annaNew'), matches(_field('Lead', 'Anna')));
 
-      final (code2, out2) = await _run(['pull', '--write']);
-      expect(code2, 0, reason: out2);
-      expect(out2, contains('✓ took over sprint and lead into 2 file(s)'));
-      final de = _read('$_de/$_annaNew');
-      expect(de, matches(_field('Sprint', 'ABC-2026-51/52, Primärstory')));
-      expect(de, matches(_field('Lead', 'Ben')));
-      expect(
-        _read('$_en/$_annaNew'),
-        matches(_field('Sprint', 'ABC-2026-51/52, primary story')),
-      );
-    });
+        final (code2, out2) = await _run(['pull', '--write']);
+        expect(code2, 0, reason: out2);
+        expect(out2, contains('✓ took over sprint and lead into 2 file(s)'));
+        final de = _read('$_de/$_annaNew');
+        expect(de, matches(_field('Sprint', 'ABC-2026-51/52, Primärstory')));
+        expect(de, matches(_field('Lead', 'Ben')));
+        expect(
+          _read('$_en/$_annaNew'),
+          matches(_field('Sprint', 'ABC-2026-51/52, primary story')),
+        );
+      },
+    );
 
     test('push refuses a story changed in Jira until it is resolved', () async {
       await _run(['push', '--write']);
@@ -381,7 +391,10 @@ void main() {
       ]);
       expect(code2, 0, reason: out2);
       expect(out2, contains('✓ updated ABC-10'));
-      expect(jira.fields('ABC-10')['summary'], 'MM | Anna kann Ergebnisse sehen');
+      expect(
+        jira.fields('ABC-10')['summary'],
+        'MM | Anna kann Ergebnisse sehen',
+      );
       expect(jira.fields('ABC-10')['customfield_100'], contains('1 Sekunde'));
       final (_, status2) = await _run(['status']);
       expect(status2, matches(RegExp(r'in sync\s+ABC-10')));
@@ -474,7 +487,10 @@ void main() {
         '--write',
       ]);
       expect(code, 0, reason: out);
-      expect(jira.properties['ABC-9']!['path'], '$_de/abc-9-carla-plans-runs.md');
+      expect(
+        jira.properties['ABC-9']!['path'],
+        '$_de/abc-9-carla-plans-runs.md',
+      );
     });
 
     test('an issue linked by its key gets the label of the repo', () async {
