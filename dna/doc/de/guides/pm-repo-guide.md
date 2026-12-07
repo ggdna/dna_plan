@@ -427,10 +427,10 @@ root
 - Nur User Stories gehen nach Jira; Tickets bleiben im Repo, und eine
   Story verlinkt ihre Tickets
 - Der [Leitfaden Jira-Sync](jira-sync-guide.md) sagt, wie,
-  `/gg-plan-jira-sync` führt ihn aus: Er zeigt, was auf jeder Seite neu
-  ist oder sich geändert hat, arbeitet die Änderungen aus Jira in die
-  Stories ein, lässt den Product Owner freigeben, was nach Jira geht, und
-  überträgt es mit `scripts/jira-sync.js`
+  `/gg-story` führt ihn aus: Er zeigt, was auf jeder Seite neu ist oder
+  sich geändert hat, arbeitet die Änderungen aus Jira in die Stories ein,
+  lässt den Product Owner freigeben, was nach Jira geht, und überträgt es
+  mit `gg jira push`
 - Den Sync startet der Product Owner oder die Projektleitung, nie ein
   Entwickler
 - Eine neue Story bekommt den Schlüssel, den Jira ihr gibt, in ihren
