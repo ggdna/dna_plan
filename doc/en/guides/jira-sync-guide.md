@@ -29,10 +29,13 @@ stakeholders read the stories and where the sprints are planned.
 
 ## Set it up
 
-- Create a personal access token in Jira: profile → Personal Access
-  Tokens → Create token. Set it as the environment variable `JIRA_TOKEN`
-  of the person who runs the sync; never write it into the repo. The sync
-  works with Jira Data Center and Server
+- The sync is the command `gg jira` of gg; install gg as the install
+  guide says
+- Create a personal access token in Jira and set it as the environment
+  variable `JIRA_TOKEN` of the person who runs the sync; never write it
+  into the repo. `gg jira token` prints how, with the link to the token
+  page of the Jira in `jira.jsonc`. The sync works with Jira Data Center
+  and Server
 - Write the Jira name of each person into `team/people.md`, as the field
   `Jira`, see the [PM repo guide](pm-repo-guide.md#know-the-team). The sync
   turns the lead of a story into the assignee of the issue and back by it
@@ -120,7 +123,7 @@ stakeholders read the stories and where the sprints are planned.
 
 ## Read the states
 
-`node scripts/jira-sync.js status` lists every story and changes nothing:
+`gg jira status` lists every story and changes nothing:
 
 - `new in repo` — the story has no Jira number yet
 - `changed in repo` — the file changed since the last sync
@@ -135,24 +138,26 @@ stakeholders read the stories and where the sprints are planned.
 
 ## Run a sync
 
-`/gg-plan-jira-sync` runs these steps:
+`/gg-story` runs these steps:
 
-1. `node scripts/jira-sync.js status` — see where each story stands
-2. `node scripts/jira-sync.js pull` — see what changed in Jira: the
+1. `gg jira status` — see where each story stands
+2. `gg jira pull` — see what changed in Jira: the
    changed fields, and the description and the acceptance criteria as
    Markdown drafts. `pull --write` takes over the sprint and the lead
    into every language copy
 3. Work every other change from Jira into the story, in every language
    copy; write a story file for each story that is new in Jira, named
    `<key>-<title>.md` in lower case, with the key in the field `Jira`
-4. `node scripts/jira-sync.js push` — see what would go to Jira. The
+4. `gg jira push` — see what would go to Jira. The
    Product Owner or the project lead approves it, story by story
-5. `node scripts/jira-sync.js push <files> --resolved <file> --write` —
+5. `gg jira push <files> --resolved <file> --write` —
    send the approved stories; `--resolved` names each story whose Jira
    changes were worked in in step 3
 6. Commit the changed story files like every other change of the repo
 
 - The token never appears in the output, the repo or the commit
+- Without a token, or with one Jira rejects, every `gg jira` command
+  prints how to set it up
 - A story that changed in Jira is not pushed without `--resolved`, so no
   change made in Jira is lost
 

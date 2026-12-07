@@ -22,17 +22,16 @@ repo and the seven layers of product design.
   in `pm/<lang>/<yyyy>-Q<n>/reports`, with points to tick once they are communicated
 - `dna/doc/en/guides/jira-export-guide.md` — how the next tickets of one person,
   one sprint's worth, are exported as a CSV file for Jira
-- `dna/doc/en/guides/jira-sync-guide.md` and `dna/scripts/jira-sync.js` —
-  how the user stories are synced with Jira Data Center in both
-  directions: only stories go to Jira, tickets stay in the repo. The
-  dependency-free Node script lands in `scripts/jira-sync.js` of the
-  project; the project's settings are in `jira.jsonc`, the token in
-  `JIRA_TOKEN`
+- `dna/doc/en/guides/jira-sync-guide.md` — how the user stories are
+  synced with Jira Data Center in both directions with `gg jira`: only
+  stories go to Jira, tickets stay in the repo. The project's settings
+  are in `jira.jsonc`, the token in `JIRA_TOKEN`; `gg jira token` tells
+  how to set it up
 - Skills: `/gg-plan-intro` lists the planning skills and names the next
   step, `/gg-plan-requirements` runs the requirements engineering,
   `/gg-plan-schedule` the time plan, `/gg-plan-report` the reports,
-  `/gg-plan-jira-export` the Jira export and `/gg-plan-jira-sync` the
-  story sync with Jira
+  `/gg-plan-jira-export` the Jira export and `/gg-story` the story sync
+  with Jira
 
 A PM repo keeps every file in each of its languages, set by the variable
 `dnaLanguages` of `dna_translate` (default `en`, e.g. `en,de,fa`). The
