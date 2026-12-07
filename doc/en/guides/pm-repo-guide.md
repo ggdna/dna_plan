@@ -405,9 +405,9 @@ root
 - Only user stories go to Jira; tickets stay in the repo, and a story
   links its tickets
 - The [Jira sync guide](jira-sync-guide.md) says how,
-  `/gg-plan-jira-sync` runs it: it shows what is new or changed on each
-  side, works the Jira changes into the stories, lets the Product Owner
-  approve what goes to Jira and pushes it with `scripts/jira-sync.js`
+  `/gg-story` runs it: it shows what is new or changed on each side,
+  works the Jira changes into the stories, lets the Product Owner approve
+  what goes to Jira and pushes it with `gg jira push`
 - The Product Owner or the project lead runs the sync, never a
   developer
 - A new story gets the key Jira gives it in its file name, its title

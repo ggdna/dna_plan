@@ -29,10 +29,13 @@ die Stakeholder die Stories, und dort werden die Sprints geplant.
 
 ## Ihn einrichten <a id="set-it-up"></a>
 
-- Lege in Jira einen Personal Access Token an: Profil → Personal Access
-  Tokens → Create token. Setze ihn als Umgebungsvariable `JIRA_TOKEN` der
-  Person, die den Sync startet; schreibe ihn nie ins Repo. Der Sync
-  arbeitet mit Jira Data Center und Server
+- Der Sync ist der Befehl `gg jira` von gg; installiere gg, wie der
+  Installationsleitfaden sagt
+- Lege in Jira einen Personal Access Token an und setze ihn als
+  Umgebungsvariable `JIRA_TOKEN` der Person, die den Sync startet;
+  schreibe ihn nie ins Repo. `gg jira token` zeigt, wie, mit dem Link zur
+  Token-Seite des Jira aus `jira.jsonc`. Der Sync arbeitet mit Jira Data
+  Center und Server
 - Trage den Jira-Namen jeder Person in `team/people.md` ein, als Feld
   `Jira`, siehe den [Leitfaden PM-Repo](pm-repo-guide.md#know-the-team).
   Darüber macht der Sync aus dem Lead einer Story den Bearbeiter des
@@ -122,7 +125,7 @@ die Stakeholder die Stories, und dort werden die Sprints geplant.
 
 ## Die Zustände lesen <a id="read-the-states"></a>
 
-`node scripts/jira-sync.js status` listet jede Story auf und ändert
+`gg jira status` listet jede Story auf und ändert
 nichts:
 
 - `new in repo` — die Story hat noch keine Jira-Nummer
@@ -138,10 +141,10 @@ nichts:
 
 ## Einen Sync durchführen <a id="run-a-sync"></a>
 
-`/gg-plan-jira-sync` führt diese Schritte aus:
+`/gg-story` führt diese Schritte aus:
 
-1. `node scripts/jira-sync.js status` — sehen, wo jede Story steht
-2. `node scripts/jira-sync.js pull` — sehen, was sich in Jira geändert
+1. `gg jira status` — sehen, wo jede Story steht
+2. `gg jira pull` — sehen, was sich in Jira geändert
    hat: die geänderten Felder, dazu die Beschreibung und die
    Akzeptanzkriterien als Markdown-Entwürfe. `pull --write` übernimmt den
    Sprint und den Lead in jede Sprachfassung
@@ -149,15 +152,17 @@ nichts:
    Sprachfassung; für jede Story, die neu in Jira ist, eine Story-Datei
    schreiben, benannt `<key>-<title>.md` in Kleinbuchstaben, mit dem
    Schlüssel im Feld `Jira`
-4. `node scripts/jira-sync.js push` — sehen, was nach Jira ginge. Der
+4. `gg jira push` — sehen, was nach Jira ginge. Der
    Product Owner oder die Projektleitung gibt es frei, Story für Story
-5. `node scripts/jira-sync.js push <files> --resolved <file> --write` —
+5. `gg jira push <files> --resolved <file> --write` —
    die freigegebenen Stories senden; `--resolved` nennt jede Story, deren
    Änderungen aus Jira in Schritt 3 eingearbeitet wurden
 6. Die geänderten Story-Dateien committen wie jede andere Änderung des
    Repos
 
 - Der Token erscheint nie in der Ausgabe, im Repo oder im Commit
+- Ohne Token, oder mit einem, den Jira ablehnt, zeigt jeder
+  `gg jira`-Befehl, wie man ihn einrichtet
 - Eine Story, die sich in Jira geändert hat, wird ohne `--resolved` nicht
   gesendet; so geht keine Änderung aus Jira verloren
 
