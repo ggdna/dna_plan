@@ -114,7 +114,9 @@ root
   [Report to the people](#report-to-the-people)
 - `requirements` — what the product must do or be; one file per area,
   see below
-- `stories` — one file per user story, `000-index.md` lists them;
+- `stories` — one file per user story, `000-index.md` lists them; a
+  story links its tickets and takes its estimate and status from them,
+  see [Keep each story in step with its tickets](#keep-each-story-in-step-with-its-tickets);
   only stories go to Jira, see
   [Sync the stories with Jira](#sync-the-stories-with-jira)
 - `team` — who works on the project and in which roles, see
@@ -400,13 +402,75 @@ root
 - A repo that syncs its stories with Jira, it has `jira.jsonc`,
   exports no tickets: only stories go to Jira
 
+## @stories Derive the stories from the tickets
+
+The Product Owner writes the stories; the AI proposes them from the
+tickets. `/gg-story` offers it whenever tickets have no story yet:
+
+- Find the open tickets of the current quarter that no story links in
+  its section `Tickets` and that name no story under `Contributes to`.
+  Leave out finished tickets and tickets that say `No story`: they serve
+  a technical goal
+- Group them by what a stakeholder gets in the end: the same goal, the
+  same requirements, the same milestone, the same person who uses it
+- Propose one story per group: a title that describes the result from
+  the stakeholder's view, the story text, measurable acceptance criteria
+  taken from the tickets, what is not in it yet, the tickets with their
+  lead and the estimate, see
+  [Keep each story in step with its tickets](#keep-each-story-in-step-with-its-tickets)
+- A story fits into one sprint. If its estimate exceeds what the team
+  does in one sprint, see `team/people.md`, propose to split it into
+  stories that each still bring value on their own; ask when no such
+  split is found
+- Show the proposals to the Product Owner one at a time; they accept,
+  change or reject each one. Write only what they accepted
+- Write an accepted story in every language with a preliminary number,
+  the next free one in `stories`, add it to `000-index.md`, and name it
+  under `Contributes to` of each of its tickets
+- A new story reaches Jira only when the Product Owner approves it in
+  the sync, see [Sync the stories with Jira](#sync-the-stories-with-jira)
+
+## @story-tickets Keep each story in step with its tickets
+
+A story is not estimated and not moved by hand: its estimate and its
+status follow the tickets it links in its section `Tickets`. `/gg-story`
+brings every story of the current quarter in step before each sync:
+
+- **Estimate** — the sum of the estimates of its tickets, in person
+  days. A ticket gives its estimate in the field `Estimate` of its
+  status; old tickets without one, their expected duration in
+  `charts/schedule.md`. Tickets not estimated yet follow by name, e.g.
+  `5 person days, tickets 014 and 016 still open`; with no ticket
+  estimated, `open`
+- **Status** — stays as it is while no ticket has started; before that,
+  the definition of ready decides, if the repo keeps one. Once a ticket
+  has started:
+  - every ticket is done: the story is done
+  - every ticket is in review or done: the story is in review
+  - otherwise: the story is in progress
+- A ticket that is reopened moves its story back. A row of `Tickets`
+  without a ticket file counts as a ticket that has not started
+- Read a ticket's status from the field `Status` of its status table, or
+  from `done` in `charts/schedule.md`. Use the status values the repo
+  already uses for stories and tickets, e.g. `in progress`, `review`,
+  `done`; they stay the same in every language
+- Write the result into every language copy, the numbers and words in
+  the language of the copy
+- Show what changed, story by story. A story that is in Jira and whose
+  only change is its estimate or status goes to Jira without asking:
+  `gg jira push` moves the issue along the statuses of `jira.jsonc`, so
+  a story whose tickets are all done is closed in Jira too. Give every
+  story status a path in `statuses` there
+
 ## @jira-sync Sync the stories with Jira
 
 - Only user stories go to Jira; tickets stay in the repo, and a story
   links its tickets
 - The [Jira sync guide](jira-sync-guide.md) says how,
-  `/gg-story` runs it: it shows what is new or changed on each side,
-  works the Jira changes into the stories, lets the Product Owner approve
+  `/gg-story` runs it: it brings the estimate and status of every story
+  in step with its tickets, offers stories for the tickets that have
+  none, shows what is new or changed on each side, works the Jira changes
+  into the stories, lets the Product Owner approve
   what goes to Jira and pushes it with `gg jira push`
 - The Product Owner or the project lead runs the sync, never a
   developer
