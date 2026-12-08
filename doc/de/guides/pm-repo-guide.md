@@ -119,7 +119,10 @@ root
 - `requirements` — was das Produkt tun oder sein muss; eine Datei pro
   Bereich, siehe unten
 - `stories` — eine Datei pro User Story, `000-index.md` listet sie
-  auf; nur Stories gehen nach Jira, siehe
+  auf; eine Story verlinkt ihre Tickets und nimmt Schätzung und Status
+  von ihnen, siehe
+  [Jede Story im Takt ihrer Tickets halten](#keep-each-story-in-step-with-its-tickets);
+  nur Stories gehen nach Jira, siehe
   [Die Stories mit Jira abgleichen](#sync-the-stories-with-jira)
 - `team` — wer am Projekt arbeitet und in welchen Rollen, siehe
   [Das Team kennen](#know-the-team)
@@ -422,13 +425,79 @@ root
 - Ein Repo, das seine Stories mit Jira abgleicht, es hat `jira.jsonc`,
   exportiert keine Tickets: Nur Stories gehen nach Jira
 
+## Die Stories aus den Tickets ableiten <a id="derive-the-stories-from-the-tickets"></a>
+
+Die Stories schreibt der Product Owner; die KI schlägt sie aus den
+Tickets vor. `/gg-story` bietet das an, sobald Tickets noch keine Story
+haben:
+
+- Die offenen Tickets des aktuellen Quartals finden, die keine Story in
+  ihrem Abschnitt `Tickets` verlinkt und die unter `Zahlt ein auf` keine
+  Story nennen. Fertige Tickets und Tickets mit `Keine Story` auslassen:
+  Sie dienen einem technischen Ziel
+- Sie danach gruppieren, was ein Stakeholder am Ende bekommt: dasselbe
+  Ziel, dieselben Anforderungen, derselbe Meilenstein, dieselbe Person,
+  die es benutzt
+- Je Gruppe eine Story vorschlagen: einen Titel, der das Ergebnis aus
+  Sicht des Stakeholders beschreibt, den Text der Story, messbare
+  Akzeptanzkriterien aus den Tickets, was noch nicht darin ist, die
+  Tickets mit ihrem Lead und die Schätzung, siehe
+  [Jede Story im Takt ihrer Tickets halten](#keep-each-story-in-step-with-its-tickets)
+- Eine Story passt in einen Sprint. Übersteigt ihre Schätzung, was das
+  Team in einem Sprint schafft, siehe `team/people.md`, ihre Teilung in
+  Stories vorschlagen, die jede für sich noch einen Mehrwert bringen;
+  nachfragen, wenn sich keine solche Teilung findet
+- Die Vorschläge dem Product Owner einzeln zeigen; er nimmt jeden an,
+  ändert ihn oder lehnt ihn ab. Nur Angenommenes schreiben
+- Eine angenommene Story in jeder Sprache mit einer vorläufigen Nummer
+  schreiben, der nächsten freien in `stories`, in `000-index.md`
+  eintragen und unter `Zahlt ein auf` jedes ihrer Tickets nennen
+- Eine neue Story erreicht Jira erst, wenn der Product Owner sie im Sync
+  freigibt, siehe [Die Stories mit Jira abgleichen](#sync-the-stories-with-jira)
+
+## Jede Story im Takt ihrer Tickets halten <a id="keep-each-story-in-step-with-its-tickets"></a>
+
+Eine Story wird nicht geschätzt und nicht von Hand weitergezogen: Ihre
+Schätzung und ihr Status folgen den Tickets, die sie in ihrem Abschnitt
+`Tickets` verlinkt. `/gg-story` bringt vor jedem Sync jede Story des
+aktuellen Quartals in Takt:
+
+- **Schätzung** — die Summe der Schätzungen ihrer Tickets, in
+  Personentagen. Ein Ticket nennt seine Schätzung im Feld `Schätzung`
+  seines Status; alte Tickets ohne dieses Feld ihre erwartete Dauer in
+  `charts/schedule.md`. Noch nicht geschätzte Tickets folgen mit Namen,
+  z. B. `5 Personentage, Tickets 014 und 016 noch offen`; ist kein
+  Ticket geschätzt, `offen`
+- **Status** — bleibt, wie er ist, solange kein Ticket begonnen hat;
+  bis dahin entscheidet die Definition of Ready, wenn das Repo eine
+  führt. Sobald ein Ticket begonnen hat:
+  - alle Tickets sind fertig: die Story ist fertig
+  - alle Tickets sind im Review oder fertig: die Story ist im Review
+  - sonst: die Story ist in Arbeit
+- Ein Ticket, das wieder geöffnet wird, zieht seine Story zurück. Eine
+  Zeile in `Tickets` ohne Ticket-Datei zählt als Ticket, das noch nicht
+  begonnen hat
+- Den Status eines Tickets aus dem Feld `Status` seiner Statustabelle
+  lesen oder aus `done` in `charts/schedule.md`. Die Statuswerte nehmen,
+  die das Repo für Stories und Tickets schon benutzt, z. B. `in Arbeit`,
+  `QS`, `done`; sie bleiben in jeder Sprache gleich
+- Das Ergebnis in jede Sprachfassung schreiben, Zahlen und Wörter in der
+  Sprache der Fassung
+- Zeigen, was sich geändert hat, Story für Story. Eine Story, die in Jira
+  ist und bei der sich nur Schätzung oder Status geändert haben, geht ohne
+  Nachfrage nach Jira: `gg jira push` zieht den Vorgang entlang der
+  Status von `jira.jsonc` weiter, so wird eine Story, deren Tickets alle
+  fertig sind, auch in Jira geschlossen. Jeder Status einer Story braucht
+  dort einen Weg in `statuses`
+
 ## Die Stories mit Jira abgleichen <a id="sync-the-stories-with-jira"></a>
 
 - Nur User Stories gehen nach Jira; Tickets bleiben im Repo, und eine
   Story verlinkt ihre Tickets
 - Der [Leitfaden Jira-Sync](jira-sync-guide.md) sagt, wie,
-  `/gg-story` führt ihn aus: Er zeigt, was auf jeder Seite neu ist oder
-  sich geändert hat, arbeitet die Änderungen aus Jira in die Stories ein,
+  `/gg-story` führt ihn aus: Er bringt Schätzung und Status jeder Story
+  in Takt mit ihren Tickets, schlägt Stories für Tickets ohne Story vor,
+  zeigt, was auf jeder Seite neu ist oder sich geändert hat, arbeitet die Änderungen aus Jira in die Stories ein,
   lässt den Product Owner freigeben, was nach Jira geht, und überträgt es
   mit `gg jira push`
 - Den Sync startet der Product Owner oder die Projektleitung, nie ein

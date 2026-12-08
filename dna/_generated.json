@@ -15,7 +15,7 @@
       "ecosystem": null,
       "resolvedVersion": null,
       "via": null,
-      "hash": "0xe5d71385e47d0f04"
+      "hash": "0x6d9ff185ab3ed8e5"
     }
   ],
   "claude": {
@@ -29,11 +29,11 @@
   "instances": [
     {
       "path": ".claude/CLAUDE_dna_plan.md",
-      "hash": "0x4f17e90400282b63"
+      "hash": "0x1050110ac08751a7"
     },
     {
       "path": ".claude/skills/gg-plan-intro/SKILL.md",
-      "hash": "0xf3c582e04a3451ae"
+      "hash": "0xa73c1c96f2c7f459"
     },
     {
       "path": ".claude/skills/gg-plan-jira-export/SKILL.md",
@@ -53,7 +53,7 @@
     },
     {
       "path": ".claude/skills/gg-story/SKILL.md",
-      "hash": "0xe69af0069829864c"
+      "hash": "0x4c49f4e78b8b2a37"
     },
     {
       "path": "doc/de/guides/jira-export-guide.md",
@@ -61,11 +61,11 @@
     },
     {
       "path": "doc/de/guides/jira-sync-guide.md",
-      "hash": "0x61787c7ba241c7d6"
+      "hash": "0x7f4b99b7d724b12c"
     },
     {
       "path": "doc/de/guides/pm-repo-guide.md",
-      "hash": "0x4716ffde154b49ea"
+      "hash": "0x183e5dc0085ee7ca"
     },
     {
       "path": "doc/de/guides/report-guide.md",
@@ -85,11 +85,11 @@
     },
     {
       "path": "doc/en/guides/jira-sync-guide.md",
-      "hash": "0x864a9b852016364c"
+      "hash": "0x4cb89e9d6793d5b3"
     },
     {
       "path": "doc/en/guides/pm-repo-guide.md",
-      "hash": "0x90cfd578d8ca1418"
+      "hash": "0x6d1cfd9456314d5d"
     },
     {
       "path": "doc/en/guides/report-guide.md",
@@ -109,11 +109,11 @@
     },
     {
       "path": "doc/fa/guides/jira-sync-guide.md",
-      "hash": "0x91c4ac3ef9beca03"
+      "hash": "0x0cecd6c93915ae42"
     },
     {
       "path": "doc/fa/guides/pm-repo-guide.md",
-      "hash": "0x4842d6d7ed3fd1c6"
+      "hash": "0x1ae28109baf2ce49"
     },
     {
       "path": "doc/fa/guides/report-guide.md",
