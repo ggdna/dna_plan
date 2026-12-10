@@ -5,7 +5,7 @@
       "name": "base",
       "package": "helix",
       "ecosystem": null,
-      "resolvedVersion": "1.19.0",
+      "resolvedVersion": "1.18.0",
       "via": null,
       "hash": "0x6883da335b415f9d"
     },
@@ -15,7 +15,7 @@
       "ecosystem": null,
       "resolvedVersion": null,
       "via": null,
-      "hash": "0x100787edd4db1601"
+      "hash": "0x2cd7d2d4c5ed1e58"
     }
   ],
   "claude": {
@@ -23,9 +23,10 @@
     "claudeMdFromDna": true,
     "blockHash": "0x1063339dd3c176ef"
   },
-  "baseVersion": "1.19.0",
+  "baseVersion": "1.18.0",
   "baseHash": "0x6883da335b415f9d",
   "configHash": "0x8a6cdf2ac30ae263",
+  "gitignoreHash": "0x1b0ee74d5e941279",
   "instances": [
     {
       "path": ".claude/CLAUDE_dna_plan.md",
@@ -54,6 +55,10 @@
     {
       "path": ".claude/skills/gg-story/SKILL.md",
       "hash": "0x4c49f4e78b8b2a37"
+    },
+    {
+      "path": ".pubignore",
+      "hash": "0x78245ac152d6efaa"
     },
     {
       "path": "doc/de/guides/jira-export-guide.md",
