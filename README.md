@@ -9,7 +9,10 @@ repo and the seven layers of product design.
   repo is structured — `doc/<lang>` for the documentation, everything
   planned in one folder per language and quarter, `pm/<lang>/<yyyy>-Q<n>`,
   and what still holds is copied into the next quarter; and how tickets and
-  quarters are planned in it. `dna_gg`'s ticket workflow reads
+  quarters are planned in it. A ticket file `<nnn>-<title>.md` has a task,
+  a status table with status and estimate, a definition of ready that
+  lists only the open points, acceptance criteria, `Not yet`, work steps
+  as checkboxes and the story it contributes to. `dna_gg`'s ticket workflow reads
   it when present
 - `dna/doc/en/guides/requirements-guide.md` — how the requirements are engineered
   together with the user, before any ticket
@@ -26,12 +29,15 @@ repo and the seven layers of product design.
   synced with Jira Data Center in both directions with `gg jira`: only
   stories go to Jira, tickets stay in the repo. The project's settings
   are in `jira.jsonc`, the token in `JIRA_TOKEN`; `gg jira token` tells
-  how to set it up
+  how to set it up. Before each sync the estimate and the status of every
+  story are taken from its tickets, and stories are proposed for tickets
+  that have none (`dna/doc/en/guides/pm-repo-guide.md`)
 - Skills: `/gg-plan-intro` lists the planning skills and names the next
   step, `/gg-plan-requirements` runs the requirements engineering,
   `/gg-plan-schedule` the time plan, `/gg-plan-report` the reports,
-  `/gg-plan-jira-export` the Jira export and `/gg-story` the story sync
-  with Jira
+  `/gg-plan-jira-export` the Jira export and `/gg-story` the stories:
+  estimate and status from the tickets, new stories from tickets without
+  one, and the sync with Jira
 
 A PM repo keeps every file in each of its languages, set by the variable
 `dnaLanguages` of `dna_translate` (default `en`, e.g. `en,de,fa`). The

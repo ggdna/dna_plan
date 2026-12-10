@@ -26,6 +26,10 @@ die Stakeholder die Stories, und dort werden die Sprints geplant.
   entscheiden, welche Änderungen aus Jira ins Repo kommen
 - In Jira angelegte Stories kommen auch ins Repo: Der Sync listet sie
   auf, und sie bekommen eine Datei in jeder Sprache
+- Schätzung und Status einer Story kommen aus ihren Tickets: Die
+  Schätzung ist ihre Summe, und die Story ist fertig, sobald alle ihre
+  Tickets fertig sind. Jeder Sync bringt sie zuerst in Takt, so folgt
+  Jira den Tickets, ohne dass jemand den Vorgang von Hand weiterzieht
 
 ## @setup Ihn einrichten <a id="set-it-up"></a>
 
@@ -114,7 +118,7 @@ die Stakeholder die Stories, und dort werden die Sprints geplant.
 | Akzeptanzkriterien | Ein eigenes Feld; Checkboxen werden `☐` und `☑` |
 | Lead | Bearbeiter, über die Jira-Namen aus `team/people.md` |
 | Status | Jira-Status, entlang des Wegs aus `statuses` |
-| Schätzung | Das Feld `fields.estimate`, wenn gesetzt |
+| Schätzung | Das Feld `fields.estimate`, wenn gesetzt, z. B. Story Points: die Summe der Tickets in Personentagen |
 | Die Datei | Ein Remote Link auf die Datei, und die Fußzeile |
 | Was übertragen wurde | Eine unsichtbare Issue Property `pmRepo` mit dem Pfad und den Hashes beider Seiten |
 
@@ -143,21 +147,29 @@ nichts:
 
 `/gg-story` führt diese Schritte aus:
 
-1. `gg jira status` — sehen, wo jede Story steht
-2. `gg jira pull` — sehen, was sich in Jira geändert
+1. Jede Story in Takt mit ihren Tickets bringen: ihre Schätzung und ihren
+   Status, in jeder Sprachfassung, siehe den
+   [Leitfaden PM-Repo](pm-repo-guide.md#keep-each-story-in-step-with-its-tickets)
+2. Stories für die Tickets vorschlagen, die keine haben; der Product
+   Owner nimmt jeden Vorschlag an, ändert oder verwirft ihn, siehe den
+   [Leitfaden PM-Repo](pm-repo-guide.md#derive-the-stories-from-the-tickets)
+3. `gg jira status` — sehen, wo jede Story steht
+4. `gg jira pull` — sehen, was sich in Jira geändert
    hat: die geänderten Felder, dazu die Beschreibung und die
    Akzeptanzkriterien als Markdown-Entwürfe. `pull --write` übernimmt den
    Sprint und den Lead in jede Sprachfassung
-3. Jede andere Änderung aus Jira in die Story einarbeiten, in jeder
+5. Jede andere Änderung aus Jira in die Story einarbeiten, in jeder
    Sprachfassung; für jede Story, die neu in Jira ist, eine Story-Datei
    schreiben, benannt `<key>-<title>.md` in Kleinbuchstaben, mit dem
    Schlüssel im Feld `Jira`
-4. `gg jira push` — sehen, was nach Jira ginge. Der
-   Product Owner oder die Projektleitung gibt es frei, Story für Story
-5. `gg jira push <files> --resolved <file> --write` —
+6. `gg jira push` — sehen, was nach Jira ginge. Der
+   Product Owner oder die Projektleitung gibt es frei, Story für Story;
+   eine Story, bei der sich nur Schätzung oder Status aus Schritt 1
+   geändert haben, braucht keine Freigabe
+7. `gg jira push <files> --resolved <file> --write` —
    die freigegebenen Stories senden; `--resolved` nennt jede Story, deren
-   Änderungen aus Jira in Schritt 3 eingearbeitet wurden
-6. Die geänderten Story-Dateien committen wie jede andere Änderung des
+   Änderungen aus Jira in Schritt 5 eingearbeitet wurden
+8. Die geänderten Story-Dateien committen wie jede andere Änderung des
    Repos
 
 - Der Token erscheint nie in der Ausgabe, im Repo oder im Commit

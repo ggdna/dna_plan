@@ -26,6 +26,10 @@ stakeholders read the stories and where the sprints are planned.
   changes go into the repo
 - Stories made in Jira come into the repo too: the sync lists them, and
   they get a file in every language
+- The estimate and the status of a story come from its tickets: the
+  estimate is their sum, and the story is done once all its tickets are
+  done. Each sync brings them in step first, so Jira follows the tickets
+  without anyone moving the issue by hand
 
 ## @setup Set it up
 
@@ -112,7 +116,7 @@ stakeholders read the stories and where the sprints are planned.
 | Acceptance criteria | Their own field; checkboxes become `☐` and `☑` |
 | Lead | Assignee, by the Jira names of `team/people.md` |
 | Status | Jira status, along the path of `statuses` |
-| Estimate | The field `fields.estimate`, if set |
+| Estimate | The field `fields.estimate`, if set, e.g. Story Points: the sum of the tickets in person days |
 | The file | A remote link to the file, and the footer |
 | What was synced | An invisible issue property `pmRepo` with the path and hashes of both sides |
 
@@ -140,20 +144,28 @@ stakeholders read the stories and where the sprints are planned.
 
 `/gg-story` runs these steps:
 
-1. `gg jira status` — see where each story stands
-2. `gg jira pull` — see what changed in Jira: the
+1. Bring every story in step with its tickets: its estimate and its
+   status, in every language copy, see the
+   [PM repo guide](pm-repo-guide.md#keep-each-story-in-step-with-its-tickets)
+2. Offer stories for the tickets that have none; the Product Owner
+   accepts, changes or rejects each proposal, see the
+   [PM repo guide](pm-repo-guide.md#derive-the-stories-from-the-tickets)
+3. `gg jira status` — see where each story stands
+4. `gg jira pull` — see what changed in Jira: the
    changed fields, and the description and the acceptance criteria as
    Markdown drafts. `pull --write` takes over the sprint and the lead
    into every language copy
-3. Work every other change from Jira into the story, in every language
+5. Work every other change from Jira into the story, in every language
    copy; write a story file for each story that is new in Jira, named
    `<key>-<title>.md` in lower case, with the key in the field `Jira`
-4. `gg jira push` — see what would go to Jira. The
-   Product Owner or the project lead approves it, story by story
-5. `gg jira push <files> --resolved <file> --write` —
+6. `gg jira push` — see what would go to Jira. The
+   Product Owner or the project lead approves it, story by story; a
+   story whose only change is the estimate or status of step 1 needs
+   no approval
+7. `gg jira push <files> --resolved <file> --write` —
    send the approved stories; `--resolved` names each story whose Jira
-   changes were worked in in step 3
-6. Commit the changed story files like every other change of the repo
+   changes were worked in in step 5
+8. Commit the changed story files like every other change of the repo
 
 - The token never appears in the output, the repo or the commit
 - Without a token, or with one Jira rejects, every `gg jira` command

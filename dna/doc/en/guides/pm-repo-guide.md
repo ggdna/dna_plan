@@ -114,7 +114,9 @@ root
   [Report to the people](#report-to-the-people)
 - `requirements` — what the product must do or be; one file per area,
   see below
-- `stories` — one file per user story, `000-index.md` lists them;
+- `stories` — one file per user story, `000-index.md` lists them; a
+  story links its tickets and takes its estimate and status from them,
+  see [Keep each story in step with its tickets](#keep-each-story-in-step-with-its-tickets);
   only stories go to Jira, see
   [Sync the stories with Jira](#sync-the-stories-with-jira)
 - `team` — who works on the project and in which roles, see
@@ -309,10 +311,13 @@ root
 
 ## @files Name the files
 
-- Prefix ticket and bug files with the date: `<yyyy>-<mm>-<dd>-`
-- Add the ticket ID in lower case: `cdm-1317`
-- Finish with the title in English kebab case:
-  `2026-09-10-cdm-1317-infrastructure-discovery-server.md`
+- Name a ticket `<nnn>-<title>.md`, see
+  [Write the ticket file](#write-the-ticket-file), e.g.
+  `014-show-the-results-list.md`
+- Prefix bug files with the date: `<yyyy>-<mm>-<dd>-`, then the ID in
+  lower case and the title in English kebab case:
+  `2026-09-10-cdm-1317-infrastructure-discovery-server.md`. Older ticket
+  files are named the same way and keep their name
 - Name goals, requirement areas, topics, ux files, architecture files and diagrams by their
   topic, in English kebab case
 - Name reports `<name>.md` and exports `<yyyy>-<mm>-<dd>-<name>-sprint.csv`,
@@ -400,13 +405,75 @@ root
 - A repo that syncs its stories with Jira, it has `jira.jsonc`,
   exports no tickets: only stories go to Jira
 
+## @stories Derive the stories from the tickets
+
+The Product Owner writes the stories; the AI proposes them from the
+tickets. `/gg-story` offers it whenever tickets have no story yet:
+
+- Find the open tickets of the current quarter that no story links in
+  its section `Tickets` and that name no story under `Contributes to`.
+  Leave out finished tickets and tickets that say `No story`: they serve
+  a technical goal
+- Group them by what a stakeholder gets in the end: the same goal, the
+  same requirements, the same milestone, the same person who uses it
+- Propose one story per group: a title that describes the result from
+  the stakeholder's view, the story text, measurable acceptance criteria
+  taken from the tickets, what is not in it yet, the tickets with their
+  lead and the estimate, see
+  [Keep each story in step with its tickets](#keep-each-story-in-step-with-its-tickets)
+- A story fits into one sprint. If its estimate exceeds what the team
+  does in one sprint, see `team/people.md`, propose to split it into
+  stories that each still bring value on their own; ask when no such
+  split is found
+- Show the proposals to the Product Owner one at a time; they accept,
+  change or reject each one. Write only what they accepted
+- Write an accepted story in every language with a preliminary number,
+  the next free one in `stories`, add it to `000-index.md`, and name it
+  under `Contributes to` of each of its tickets
+- A new story reaches Jira only when the Product Owner approves it in
+  the sync, see [Sync the stories with Jira](#sync-the-stories-with-jira)
+
+## @story-tickets Keep each story in step with its tickets
+
+A story is not estimated and not moved by hand: its estimate and its
+status follow the tickets it links in its section `Tickets`. `/gg-story`
+brings every story of the current quarter in step before each sync:
+
+- **Estimate** — the sum of the estimates of its tickets, in person
+  days. A ticket gives its estimate in the field `Estimate` of its
+  status; old tickets without one, their expected duration in
+  `charts/schedule.md`. Tickets not estimated yet follow by name, e.g.
+  `5 person days, tickets 014 and 016 still open`; with no ticket
+  estimated, `open`
+- **Status** — stays as it is while no ticket has started; before that,
+  the definition of ready decides, if the repo keeps one. Once a ticket
+  has started:
+  - every ticket is done: the story is done
+  - every ticket is in review or done: the story is in review
+  - otherwise: the story is in progress
+- A ticket that is reopened moves its story back. A row of `Tickets`
+  without a ticket file counts as a ticket that has not started
+- Read a ticket's status from the field `Status` of its status table, or
+  from `done` in `charts/schedule.md`. Use the status values the repo
+  already uses for stories and tickets, e.g. `in progress`, `review`,
+  `done`; they stay the same in every language
+- Write the result into every language copy, the numbers and words in
+  the language of the copy
+- Show what changed, story by story. A story that is in Jira and whose
+  only change is its estimate or status goes to Jira without asking:
+  `gg jira push` moves the issue along the statuses of `jira.jsonc`, so
+  a story whose tickets are all done is closed in Jira too. Give every
+  story status a path in `statuses` there
+
 ## @jira-sync Sync the stories with Jira
 
 - Only user stories go to Jira; tickets stay in the repo, and a story
   links its tickets
 - The [Jira sync guide](jira-sync-guide.md) says how,
-  `/gg-story` runs it: it shows what is new or changed on each side,
-  works the Jira changes into the stories, lets the Product Owner approve
+  `/gg-story` runs it: it brings the estimate and status of every story
+  in step with its tickets, offers stories for the tickets that have
+  none, shows what is new or changed on each side, works the Jira changes
+  into the stories, lets the Product Owner approve
   what goes to Jira and pushes it with `gg jira push`
 - The Product Owner or the project lead runs the sync, never a
   developer
@@ -436,51 +503,136 @@ root
 
 ## @ticket Plan a ticket
 
-Set the goal: one paragraph on what is achieved and for whom, and which
-goal of the project it serves.
+The developers create the tickets; the Product Owner creates the stories.
+A ticket says how a goal is reached, a technical goal included. It need
+not build a deliverable increment, and its developer may sign it off.
+
+Set the task: a few sentences on what is achieved and for whom.
 
 List the requirements the ticket fulfils by ID. If no accepted requirement
 covers the work, stop and engineer the requirements with the user first,
 see [Engineer the requirements first](#engineer-the-requirements-first).
 
-Name the affected repos and what changes in each one.
+Write measurable acceptance criteria. Plan the tests that prove each one;
+where no automated test is possible, propose a manual test routine.
 
-List the rough steps in order; one line per step.
+List what is left out on purpose under `Not yet`, and the work steps in
+order, each with who works on it.
+
+Name the affected repos and what changes in each one, if the ticket
+changes code.
 
 Collect the open questions; decide them with the user before implementing.
 
-Link the goals, requirements, decisions and topics the plan rests on.
+Link the goals, requirements, milestones, decisions and topics the plan
+rests on.
+
+After creating the ticket, show the current stories and let the user
+choose the one the ticket contributes to, or `No story`. Write the choice
+under `Contributes to` and add the ticket to the section `Tickets` of the
+chosen story.
 
 Let the user review the plan and revise it until they confirm it.
 
 ## @ticket-file Write the ticket file
 
-- Create `pm/<lang>/<quarter>/tickets/<date>-<id>-<title>.md`
+- Create `pm/<lang>/<quarter>/tickets/<nnn>-<title>.md`: the next free
+  three-digit number of the folder, the title in English kebab case,
+  without a prefix. Stories and tickets are numbered apart
 - Use these sections, in this order:
 
 ```markdown
-# <ID>: <Title>
+# <nnn>: <What to do, in the imperative>, so that <purpose>
 
-## Goal
+## Task
 
-## Requirements
+<Who needs what, and what for; plain text, not a quote>
+
+## Status
+
+| Field | Value |
+| ---: | --- |
+| Status: | Todo |
+| Sprint: | <sprint> |
+| Lead: | <lead> |
+| Support: | <who works or spars on a step, not the lead> |
+| Sign-off: | <who signs the ticket off> |
+| Estimate: | open |
+| Source: | <who asked for it, date> |
+
+## DoR
+
+- ⬜ An estimate in person days is in the field `Estimate`
+- ⬜ The ticket was discussed with colleagues
+- ⬜ All important parts are there: task, lead, acceptance criteria, work
+  steps, contributes to
+- ⬜ The ticket is assigned to a story, or `No story` is chosen
+
+## Acceptance criteria
+
+- [ ] <Measurable criterion>
+
+## Not yet
+
+- Not yet <feature>, see ticket <nnn>
+
+## Work steps
+
+- [ ] <Step in the imperative> (Work: <name>, Sparring: <name>)
 
 ## Affected repos
 
-## Steps
+## Contributes to
 
-## Open questions
+- Requirements
+  - <One sentence that sums up the requirement>: [<ID>](<link>)
+- Goals
+  - <Goal>
+- Milestones
+  - <Milestone>
+- Stories
+  - [<number>](../stories/<file>.md): <title of the story>
+
+## Questions
+
+- <Question>
 ```
 
+- **Status** — not started, in progress, in review or done, e.g. `Todo`,
+  `In progress`, `Review`, `Done`; the values the repo picks stay the
+  same in every language. The developers set it, never the AI; the status and the
+  estimate of the story follow it, see
+  [Keep each story in step with its tickets](#keep-each-story-in-step-with-its-tickets)
+- **Estimate** — in person days, `open` until it is estimated. Ask for it
+  in the review of the ticket, once the ticket is fully specified, never
+  when it is created
+- **DoR** — the definition of ready lists only the open points: remove a
+  point once it is met. Under the third point, name each missing part as
+  a point of its own, e.g. `- ⬜ Acceptance criteria are missing`. Without
+  open points the section goes away: a ticket without `DoR` is ready for
+  implementation. Write `⬜`, not checkboxes, which Markdown previews
+  strike through
+- **Acceptance criteria** — real checkboxes, measurable, in the third
+  person; the tests of the ticket prove them
+- **Not yet** — each point says "not yet"; name the ticket that does it
+- **Work steps** — a checkbox list in the imperative; a step has no
+  ticket of its own
+- **Affected repos** — only when the ticket changes code repos
+- **Stories** — the story the ticket contributes to, or `No story` for a
+  ticket that serves a technical goal
+- **Questions** — only when there are any
 - Keep the plan short; write more only for complex tickets
 - Wrap lines at 80 characters
 - Embed mermaid diagrams when a picture says more than text
+- Tickets written before this structure keep theirs and their name
 
 ## @plan Keep the plan alive
 
 - Update the plan when the implementation deviates from it
-- Move answered questions from `Open questions` into the plan or into a
+- Move answered questions from `Questions` into the plan or into a
   decision file
+- Tick the work steps and acceptance criteria that are done, and set the
+  status as the work goes on
 - Set the requirements the ticket fulfilled to `done` when it is finished
 - Mark the ticket `done` in `pm/<lang>/<quarter>/charts/schedule.md`, if the project
   has one

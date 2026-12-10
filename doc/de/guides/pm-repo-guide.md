@@ -119,7 +119,10 @@ root
 - `requirements` — was das Produkt tun oder sein muss; eine Datei pro
   Bereich, siehe unten
 - `stories` — eine Datei pro User Story, `000-index.md` listet sie
-  auf; nur Stories gehen nach Jira, siehe
+  auf; eine Story verlinkt ihre Tickets und nimmt Schätzung und Status
+  von ihnen, siehe
+  [Jede Story im Takt ihrer Tickets halten](#keep-each-story-in-step-with-its-tickets);
+  nur Stories gehen nach Jira, siehe
   [Die Stories mit Jira abgleichen](#sync-the-stories-with-jira)
 - `team` — wer am Projekt arbeitet und in welchen Rollen, siehe
   [Das Team kennen](#know-the-team)
@@ -324,10 +327,13 @@ root
 
 ## Die Dateien benennen <a id="name-the-files"></a>
 
-- Stelle Ticket- und Bug-Dateien das Datum voran: `<yyyy>-<mm>-<dd>-`
-- Füge die Ticket-ID in Kleinbuchstaben hinzu: `cdm-1317`
-- Schließe mit dem Titel in englischem Kebab-Case ab:
-  `2026-09-10-cdm-1317-infrastructure-discovery-server.md`
+- Benenne ein Ticket `<nnn>-<title>.md`, siehe
+  [Die Ticket-Datei schreiben](#write-the-ticket-file), z. B.
+  `014-show-the-results-list.md`
+- Stelle Bug-Dateien das Datum voran: `<yyyy>-<mm>-<dd>-`, dann die ID in
+  Kleinbuchstaben und den Titel in englischem Kebab-Case:
+  `2026-09-10-cdm-1317-infrastructure-discovery-server.md`. Ältere
+  Ticket-Dateien heißen genauso und behalten ihren Namen
 - Benenne Ziele, Anforderungsbereiche, Themen, UX-Dateien,
   Architekturdateien und Diagramme nach ihrem Thema, in englischem
   Kebab-Case
@@ -422,13 +428,79 @@ root
 - Ein Repo, das seine Stories mit Jira abgleicht, es hat `jira.jsonc`,
   exportiert keine Tickets: Nur Stories gehen nach Jira
 
+## Die Stories aus den Tickets ableiten <a id="derive-the-stories-from-the-tickets"></a>
+
+Die Stories schreibt der Product Owner; die KI schlägt sie aus den
+Tickets vor. `/gg-story` bietet das an, sobald Tickets noch keine Story
+haben:
+
+- Die offenen Tickets des aktuellen Quartals finden, die keine Story in
+  ihrem Abschnitt `Tickets` verlinkt und die unter `Zahlt ein auf` keine
+  Story nennen. Fertige Tickets und Tickets mit `Keine Story` auslassen:
+  Sie dienen einem technischen Ziel
+- Sie danach gruppieren, was ein Stakeholder am Ende bekommt: dasselbe
+  Ziel, dieselben Anforderungen, derselbe Meilenstein, dieselbe Person,
+  die es benutzt
+- Je Gruppe eine Story vorschlagen: einen Titel, der das Ergebnis aus
+  Sicht des Stakeholders beschreibt, den Text der Story, messbare
+  Akzeptanzkriterien aus den Tickets, was noch nicht darin ist, die
+  Tickets mit ihrem Lead und die Schätzung, siehe
+  [Jede Story im Takt ihrer Tickets halten](#keep-each-story-in-step-with-its-tickets)
+- Eine Story passt in einen Sprint. Übersteigt ihre Schätzung, was das
+  Team in einem Sprint schafft, siehe `team/people.md`, ihre Teilung in
+  Stories vorschlagen, die jede für sich noch einen Mehrwert bringen;
+  nachfragen, wenn sich keine solche Teilung findet
+- Die Vorschläge dem Product Owner einzeln zeigen; er nimmt jeden an,
+  ändert ihn oder lehnt ihn ab. Nur Angenommenes schreiben
+- Eine angenommene Story in jeder Sprache mit einer vorläufigen Nummer
+  schreiben, der nächsten freien in `stories`, in `000-index.md`
+  eintragen und unter `Zahlt ein auf` jedes ihrer Tickets nennen
+- Eine neue Story erreicht Jira erst, wenn der Product Owner sie im Sync
+  freigibt, siehe [Die Stories mit Jira abgleichen](#sync-the-stories-with-jira)
+
+## Jede Story im Takt ihrer Tickets halten <a id="keep-each-story-in-step-with-its-tickets"></a>
+
+Eine Story wird nicht geschätzt und nicht von Hand weitergezogen: Ihre
+Schätzung und ihr Status folgen den Tickets, die sie in ihrem Abschnitt
+`Tickets` verlinkt. `/gg-story` bringt vor jedem Sync jede Story des
+aktuellen Quartals in Takt:
+
+- **Schätzung** — die Summe der Schätzungen ihrer Tickets, in
+  Personentagen. Ein Ticket nennt seine Schätzung im Feld `Schätzung`
+  seines Status; alte Tickets ohne dieses Feld ihre erwartete Dauer in
+  `charts/schedule.md`. Noch nicht geschätzte Tickets folgen mit Namen,
+  z. B. `5 Personentage, Tickets 014 und 016 noch offen`; ist kein
+  Ticket geschätzt, `offen`
+- **Status** — bleibt, wie er ist, solange kein Ticket begonnen hat;
+  bis dahin entscheidet die Definition of Ready, wenn das Repo eine
+  führt. Sobald ein Ticket begonnen hat:
+  - alle Tickets sind fertig: die Story ist fertig
+  - alle Tickets sind im Review oder fertig: die Story ist im Review
+  - sonst: die Story ist in Arbeit
+- Ein Ticket, das wieder geöffnet wird, zieht seine Story zurück. Eine
+  Zeile in `Tickets` ohne Ticket-Datei zählt als Ticket, das noch nicht
+  begonnen hat
+- Den Status eines Tickets aus dem Feld `Status` seiner Statustabelle
+  lesen oder aus `done` in `charts/schedule.md`. Die Statuswerte nehmen,
+  die das Repo für Stories und Tickets schon benutzt, z. B. `in Arbeit`,
+  `QS`, `done`; sie bleiben in jeder Sprache gleich
+- Das Ergebnis in jede Sprachfassung schreiben, Zahlen und Wörter in der
+  Sprache der Fassung
+- Zeigen, was sich geändert hat, Story für Story. Eine Story, die in Jira
+  ist und bei der sich nur Schätzung oder Status geändert haben, geht ohne
+  Nachfrage nach Jira: `gg jira push` zieht den Vorgang entlang der
+  Status von `jira.jsonc` weiter, so wird eine Story, deren Tickets alle
+  fertig sind, auch in Jira geschlossen. Jeder Status einer Story braucht
+  dort einen Weg in `statuses`
+
 ## Die Stories mit Jira abgleichen <a id="sync-the-stories-with-jira"></a>
 
 - Nur User Stories gehen nach Jira; Tickets bleiben im Repo, und eine
   Story verlinkt ihre Tickets
 - Der [Leitfaden Jira-Sync](jira-sync-guide.md) sagt, wie,
-  `/gg-story` führt ihn aus: Er zeigt, was auf jeder Seite neu ist oder
-  sich geändert hat, arbeitet die Änderungen aus Jira in die Stories ein,
+  `/gg-story` führt ihn aus: Er bringt Schätzung und Status jeder Story
+  in Takt mit ihren Tickets, schlägt Stories für Tickets ohne Story vor,
+  zeigt, was auf jeder Seite neu ist oder sich geändert hat, arbeitet die Änderungen aus Jira in die Stories ein,
   lässt den Product Owner freigeben, was nach Jira geht, und überträgt es
   mit `gg jira push`
 - Den Sync startet der Product Owner oder die Projektleitung, nie ein
@@ -460,53 +532,142 @@ root
 
 ## Ein Ticket planen <a id="plan-a-ticket"></a>
 
-Lege das Ziel fest: ein Absatz dazu, was erreicht wird und für wen, und
-welchem Ziel des Projekts es dient.
+Die Tickets legen die Entwickler an, die Stories der Product Owner. Ein
+Ticket sagt, wie ein Ziel erreicht wird, auch ein technisches. Es muss
+kein lieferbares Inkrement bauen, und sein Entwickler darf es selbst
+abnehmen.
+
+Lege die Aufgabe fest: ein paar Sätze dazu, was erreicht wird und für
+wen.
 
 Liste die Anforderungen, die das Ticket erfüllt, per ID auf. Deckt keine
 akzeptierte Anforderung die Arbeit ab, halte an und erhebe die
 Anforderungen zuerst mit dem Nutzer, siehe
 [Zuerst die Anforderungen erheben](#engineer-the-requirements-first).
 
-Nenne die betroffenen Repos und was sich in jedem ändert.
+Schreibe messbare Akzeptanzkriterien. Plane die Tests, die jedes
+nachweisen; wo kein automatisierter Test möglich ist, schlage eine
+manuelle Testroutine vor.
 
-Liste die groben Schritte der Reihe nach auf; eine Zeile pro Schritt.
+Liste unter `Noch nicht` auf, was bewusst weggelassen wird, und die
+Arbeitsschritte der Reihe nach, jeden mit seiner Bearbeitung.
+
+Nenne die betroffenen Repos und was sich in jedem ändert, wenn das Ticket
+Code ändert.
 
 Sammle die offenen Fragen; kläre sie mit dem Nutzer vor der Umsetzung.
 
-Verlinke die Ziele, Anforderungen, Entscheidungen und Themen, auf denen der
-Plan beruht.
+Verlinke die Ziele, Anforderungen, Meilensteine, Entscheidungen und
+Themen, auf denen der Plan beruht.
+
+Zeige nach dem Anlegen des Tickets die aktuellen Stories und lass den
+Nutzer die wählen, auf die das Ticket einzahlt, oder `Keine Story`.
+Schreibe die Wahl unter `Zahlt ein auf` und trage das Ticket in den
+Abschnitt `Tickets` der gewählten Story ein.
 
 Lass den Nutzer den Plan prüfen und überarbeite ihn, bis er ihn bestätigt.
 
 ## Die Ticket-Datei schreiben <a id="write-the-ticket-file"></a>
 
-- Lege `pm/<lang>/<quarter>/tickets/<date>-<id>-<title>.md` an
+- Lege `pm/<lang>/<quarter>/tickets/<nnn>-<title>.md` an: die nächste
+  freie dreistellige Nummer des Ordners, den Titel in englischem
+  Kebab-Case, ohne Prefix. Stories und Tickets werden getrennt gezählt
 - Verwende diese Abschnitte in dieser Reihenfolge:
 
 ```markdown
-# <ID>: <Title>
+# <nnn>: <Was zu tun ist, im Imperativ>, damit <Zweck>
 
-## Goal
+## Aufgabe
 
-## Requirements
+<Wer was braucht und wozu; normaler Text, kein Zitat>
 
-## Affected repos
+## Status
 
-## Steps
+| Feld | Wert |
+| ---: | --- |
+| Status: | Todo |
+| Sprint: | <Sprint> |
+| Lead: | <Lead> |
+| Support: | <wer an einem Schritt arbeitet oder Sparring gibt, nicht der Lead> |
+| Abnahme: | <wer das Ticket abnimmt> |
+| Schätzung: | offen |
+| Source: | <wer es angestoßen hat, Datum> |
 
-## Open questions
+## DoR
+
+- ⬜ Eine Schätzung in Personentagen steht im Feld `Schätzung`
+- ⬜ Das Ticket wurde mit Kollegen besprochen
+- ⬜ Alle wichtigen Bestandteile sind vorhanden: Aufgabe, Lead,
+  Akzeptanzkriterien, Arbeitsschritte, Zahlt ein auf
+- ⬜ Das Ticket ist einer Story zugeordnet, oder `Keine Story` ist gewählt
+
+## Akzeptanzkriterien
+
+- [ ] <Messbares Kriterium>
+
+## Noch nicht
+
+- Noch kein <Feature>, siehe Ticket <nnn>
+
+## Arbeitsschritte
+
+- [ ] <Schritt im Imperativ> (Bearbeitung: <Name>, Sparring: <Name>)
+
+## Betroffene Repos
+
+## Zahlt ein auf
+
+- Anforderungen
+  - <Ein Satz, der die Anforderung zusammenfasst>: [<ID>](<Link>)
+- Ziele
+  - <Ziel>
+- Meilensteine
+  - <Meilenstein>
+- Stories
+  - [<Nummer>](../stories/<Datei>.md): <Titel der Story>
+
+## Fragen
+
+- <Frage>
 ```
 
+- **Status** — nicht begonnen, in Arbeit, im Review oder fertig, z. B.
+  `Todo`, `In Arbeit`, `QS`, `Done`; die Werte, die das Repo wählt,
+  bleiben in jeder Sprache gleich. Die Entwickler setzen ihn, nie die KI; Status und Schätzung der
+  Story folgen ihm, siehe
+  [Jede Story im Takt ihrer Tickets halten](#keep-each-story-in-step-with-its-tickets)
+- **Schätzung** — in Personentagen, `offen`, bis geschätzt ist. Frage sie
+  im Review des Tickets ab, sobald es komplett spezifiziert ist, nie beim
+  Anlegen
+- **DoR** — die Definition of Ready zeigt nur offene Punkte: Entferne
+  einen Punkt, sobald er erfüllt ist. Nenne unter dem dritten Punkt jeden
+  fehlenden Bestandteil als eigenen Punkt, z. B.
+  `- ⬜ Akzeptanzkriterien fehlen`. Ohne offene Punkte entfällt der
+  Abschnitt: Ein Ticket ohne `DoR` ist bereit zur Umsetzung. Schreibe
+  `⬜`, keine Checkboxen, die Markdown-Vorschauen durchstreichen
+- **Akzeptanzkriterien** — echte Checkboxen, messbar, in der dritten
+  Person; die Tests des Tickets weisen sie nach
+- **Noch nicht** — jeder Punkt sagt „noch nicht“; nenne das Ticket, das
+  ihn umsetzt
+- **Arbeitsschritte** — eine Checkbox-Liste im Imperativ; ein Schritt hat
+  kein eigenes Ticket
+- **Betroffene Repos** — nur, wenn das Ticket Code-Repos ändert
+- **Stories** — die Story, auf die das Ticket einzahlt, oder
+  `Keine Story` für ein Ticket, das einem technischen Ziel dient
+- **Fragen** — nur, wenn es welche gibt
 - Halte den Plan kurz; schreibe mehr nur bei komplexen Tickets
 - Brich Zeilen bei 80 Zeichen um
 - Bette Mermaid-Diagramme ein, wenn ein Bild mehr sagt als Text
+- Tickets, die vor diesem Aufbau geschrieben wurden, behalten ihren
+  Aufbau und ihren Namen
 
 ## Den Plan lebendig halten <a id="keep-the-plan-alive"></a>
 
 - Aktualisiere den Plan, wenn die Umsetzung von ihm abweicht
-- Verschiebe beantwortete Fragen aus `Open questions` in den Plan oder in
-  eine Entscheidungsdatei
+- Verschiebe beantwortete Fragen aus `Fragen` in den Plan oder in eine
+  Entscheidungsdatei
+- Hake erledigte Arbeitsschritte und erfüllte Akzeptanzkriterien ab und
+  setze den Status, während die Arbeit vorangeht
 - Setze die Anforderungen, die das Ticket erfüllt hat, auf `done`, wenn es
   abgeschlossen ist
 - Markiere das Ticket in `pm/<lang>/<quarter>/charts/schedule.md` mit

@@ -58,8 +58,8 @@ it instead of asking for them.
 - Take the ticket files in `pm/<lang>/<quarter>/tickets` of the current quarter
   — open tickets move along into each new quarter — and the planned
   tickets of its `charts/schedule.md` that have no file yet
-- Leave out finished tickets: marked `done` in `charts/schedule.md`, or all
-  their requirements are `done`
+- Leave out finished tickets: status `Done`, marked `done` in
+  `charts/schedule.md`, or all their requirements are `done`
 - Leave out tickets that are in Jira already: their ID is a Jira key,
   letters, a dash and a number, e.g. `cdm-1317` in
   `2026-09-10-cdm-1317-infrastructure-discovery-server.md`. Numbers alone,
@@ -80,8 +80,9 @@ it instead of asking for them.
 
 ## @sprint Fill the sprint
 
-- Take each ticket's expected duration from the `Tickets` table of
-  `charts/schedule.md`. Without one, estimate it as the
+- Take each ticket's estimate from the field `Estimate` of its status,
+  else its expected duration from the `Tickets` table of
+  `charts/schedule.md`. Without either, estimate it as the
   [schedule guide](schedule-guide.md#estimate-each-ticket) says and show
   the numbers first
 - Add the person's tickets in order until the next one does not fit the
@@ -96,11 +97,11 @@ Use these columns, in this order:
 
 ```csv
 Summary,Issue Type,Priority,Assignee,Labels,Original Estimate,Sprint,Description
-"Import race data",Story,High,anna,results-without-desktop-software,158400,1840,"Goal: ...
+"Import race data",Story,High,anna,results-without-desktop-software,158400,1840,"Task: ...
 Requirements: req-results-002
-Steps:
+Work steps:
 * ...
-Plan: {{pm/en/2026-Q4/tickets/2026-11-02-import-race-data.md}}"
+Plan: {{pm/en/2026-Q4/tickets/014-import-race-data.md}}"
 ```
 
 - `Summary` — the ticket title in words, not in kebab case
@@ -117,7 +118,7 @@ Plan: {{pm/en/2026-Q4/tickets/2026-11-02-import-race-data.md}}"
   hours → `148500`. Jira shows it in its own length of a working day
 - `Sprint` — the numeric sprint ID, never the name; leave the column out
   without a sprint
-- `Description` — the goal, the requirements by ID, the steps and the
+- `Description` — the task, the requirements by ID, the work steps and the
   path of the plan file; without a plan file, the line of
   `charts/schedule.md`. Jira Data Center and Server render wiki markup:
   write list items as `* `, and put paths, file names and IDs with `_`
@@ -145,7 +146,8 @@ Plan: {{pm/en/2026-Q4/tickets/2026-11-02-import-race-data.md}}"
 When the user has imported the file and asks for it, write the Jira keys
 back:
 
-- Rename each exported ticket file from `<date>-<title>.md` to
+- Rename each exported ticket file from `<nnn>-<title>.md` to
+  `<key>-<title>.md`, an older one from `<date>-<title>.md` to
   `<date>-<key>-<title>.md`, key in lower case, and put the key into its
   title line: `# CDM-1800: Import race data`
 - A ticket that had no file gets one now, see the

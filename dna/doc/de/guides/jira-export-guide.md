@@ -64,8 +64,8 @@ dort aus, statt danach zu fragen.
   Quartals — offene Tickets ziehen in jedes neue Quartal mit — und die
   geplanten Tickets aus dessen `charts/schedule.md`, die noch keine Datei
   haben
-- Lass fertige Tickets weg: in `charts/schedule.md` als `done` markiert,
-  oder alle ihre Anforderungen sind `done`
+- Lass fertige Tickets weg: Status `Done`, in `charts/schedule.md` als
+  `done` markiert, oder alle ihre Anforderungen sind `done`
 - Lass Tickets weg, die schon in Jira sind: Ihre ID ist ein Jira-Schlüssel,
   Buchstaben, ein Bindestrich und eine Zahl, z. B. `cdm-1317` in
   `2026-09-10-cdm-1317-infrastructure-discovery-server.md`. Reine Zahlen,
@@ -88,8 +88,9 @@ dort aus, statt danach zu fragen.
 
 ## @sprint Den Sprint füllen <a id="fill-the-sprint"></a>
 
-- Nimm die erwartete Dauer jedes Tickets aus der Tabelle `Tickets` in
-  `charts/schedule.md`. Fehlt sie, schätze sie, wie der
+- Nimm die Schätzung jedes Tickets aus dem Feld `Schätzung` seines
+  Status, sonst seine erwartete Dauer aus der Tabelle `Tickets` in
+  `charts/schedule.md`. Fehlt beides, schätze sie, wie der
   [Leitfaden Zeitplan](schedule-guide.md#estimate-each-ticket) es
   beschreibt, und zeige die Zahlen zuerst
 - Füge die Tickets der Person der Reihe nach hinzu, bis das nächste nicht
@@ -106,11 +107,11 @@ Verwende diese Spalten in dieser Reihenfolge:
 
 ```csv
 Summary,Issue Type,Priority,Assignee,Labels,Original Estimate,Sprint,Description
-"Import race data",Story,High,anna,results-without-desktop-software,158400,1840,"Goal: ...
+"Import race data",Story,High,anna,results-without-desktop-software,158400,1840,"Task: ...
 Requirements: req-results-002
-Steps:
+Work steps:
 * ...
-Plan: {{pm/en/2026-Q4/tickets/2026-11-02-import-race-data.md}}"
+Plan: {{pm/en/2026-Q4/tickets/014-import-race-data.md}}"
 ```
 
 - `Summary` — der Ticket-Titel in Worten, nicht in Kebab-Case
@@ -129,7 +130,7 @@ Plan: {{pm/en/2026-Q4/tickets/2026-11-02-import-race-data.md}}"
   Arbeitstags an
 - `Sprint` — die numerische Sprint-ID, nie der Name; ohne Sprint lass die
   Spalte weg
-- `Description` — das Ziel, die Anforderungen per ID, die Schritte und der
+- `Description` — die Aufgabe, die Anforderungen per ID, die Arbeitsschritte und der
   Pfad der Plan-Datei; ohne Plan-Datei die Zeile aus
   `charts/schedule.md`. Jira Data Center und Server rendern Wiki-Markup:
   Schreibe Listeneinträge als `* ` und setze Pfade, Dateinamen und IDs mit
@@ -159,8 +160,9 @@ Plan: {{pm/en/2026-Q4/tickets/2026-11-02-import-race-data.md}}"
 Hat der Nutzer die Datei importiert und bittet darum, schreibe die
 Jira-Schlüssel zurück:
 
-- Benenne jede exportierte Ticket-Datei von `<date>-<title>.md` in
-  `<date>-<key>-<title>.md` um, Schlüssel in Kleinbuchstaben, und setze den
+- Benenne jede exportierte Ticket-Datei von `<nnn>-<title>.md` in
+  `<key>-<title>.md` um, eine ältere von `<date>-<title>.md` in
+  `<date>-<key>-<title>.md`, Schlüssel in Kleinbuchstaben, und setze den
   Schlüssel in ihre Titelzeile: `# CDM-1800: Import race data`
 - Ein Ticket ohne Datei bekommt jetzt eine, siehe den
   [Leitfaden PM-Repo](pm-repo-guide.md#write-the-ticket-file)
