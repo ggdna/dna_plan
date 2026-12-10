@@ -15,7 +15,7 @@
       "ecosystem": null,
       "resolvedVersion": null,
       "via": null,
-      "hash": "0x6d9ff185ab3ed8e5"
+      "hash": "0x100787edd4db1601"
     }
   ],
   "claude": {
@@ -57,15 +57,15 @@
     },
     {
       "path": "doc/de/guides/jira-export-guide.md",
-      "hash": "0x1ba2a4358eeb29bc"
+      "hash": "0x65268b4238d081db"
     },
     {
       "path": "doc/de/guides/jira-sync-guide.md",
-      "hash": "0x7f4b99b7d724b12c"
+      "hash": "0x806e12a316b17c75"
     },
     {
       "path": "doc/de/guides/pm-repo-guide.md",
-      "hash": "0x183e5dc0085ee7ca"
+      "hash": "0xf3f283c3b20db989"
     },
     {
       "path": "doc/de/guides/report-guide.md",
@@ -81,15 +81,15 @@
     },
     {
       "path": "doc/en/guides/jira-export-guide.md",
-      "hash": "0x671c903c637cd780"
+      "hash": "0x3c1d30fd47de7bee"
     },
     {
       "path": "doc/en/guides/jira-sync-guide.md",
-      "hash": "0x4cb89e9d6793d5b3"
+      "hash": "0x17d5cfa0def43a7f"
     },
     {
       "path": "doc/en/guides/pm-repo-guide.md",
-      "hash": "0x6d1cfd9456314d5d"
+      "hash": "0x1d93820a09f81a61"
     },
     {
       "path": "doc/en/guides/report-guide.md",
@@ -105,15 +105,15 @@
     },
     {
       "path": "doc/fa/guides/jira-export-guide.md",
-      "hash": "0xad9b378af3cbe853"
+      "hash": "0xa135c0d20d7b9320"
     },
     {
       "path": "doc/fa/guides/jira-sync-guide.md",
-      "hash": "0x0cecd6c93915ae42"
+      "hash": "0x8cd0f0d74af7bccc"
     },
     {
       "path": "doc/fa/guides/pm-repo-guide.md",
-      "hash": "0x1ae28109baf2ce49"
+      "hash": "0xd98fa39e6c8e6479"
     },
     {
       "path": "doc/fa/guides/report-guide.md",

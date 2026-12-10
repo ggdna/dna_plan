@@ -58,8 +58,8 @@ CSV خروجی گرفته می‌شود تا Jira آن را وارد کند: ب�
 - فایل‌های تیکت در `pm/<lang>/<quarter>/tickets` فصل جاری را بردار — تیکت‌های
   باز به هر فصل تازه منتقل می‌شوند — و تیکت‌های برنامه‌ریزی‌شدهٔ
   `charts/schedule.md` آن را که هنوز فایلی ندارند
-- تیکت‌های تمام‌شده را کنار بگذار: در `charts/schedule.md` با `done`
-  علامت خورده‌اند، یا همهٔ نیازمندی‌هایشان `done` است
+- تیکت‌های تمام‌شده را کنار بگذار: وضعیتشان `Done` است، در
+  `charts/schedule.md` با `done` علامت خورده‌اند، یا همهٔ نیازمندی‌هایشان `done` است
 - تیکت‌هایی را که از قبل در Jira هستند کنار بگذار: شناسه‌شان یک کلید Jira
   است، حروف، یک خط تیره و یک عدد، مثلاً `cdm-1317` در
   `2026-09-10-cdm-1317-infrastructure-discovery-server.md`. عددهای تنها،
@@ -80,8 +80,8 @@ CSV خروجی گرفته می‌شود تا Jira آن را وارد کند: ب�
 
 ## اسپرینت را پر کن <a id="fill-the-sprint"></a>
 
-- مدت مورد انتظار هر تیکت را از جدول `Tickets` در `charts/schedule.md`
-  بردار. اگر نیست، آن را همان‌طور که
+- برآورد هر تیکت را از فیلد `Estimate` وضعیتش بردار، وگرنه مدت مورد
+  انتظارش را از جدول `Tickets` در `charts/schedule.md`. اگر هیچ‌کدام نیست، آن را همان‌طور که
   [راهنمای زمان‌بندی](schedule-guide.md#estimate-each-ticket) می‌گوید
   تخمین بزن و ابتدا عددها را نشان بده
 - تیکت‌های شخص را به ترتیب اضافه کن تا تیکت بعدی در ظرفیت نگنجد؛ همان‌جا
@@ -96,11 +96,11 @@ CSV خروجی گرفته می‌شود تا Jira آن را وارد کند: ب�
 
 ```csv
 Summary,Issue Type,Priority,Assignee,Labels,Original Estimate,Sprint,Description
-"Import race data",Story,High,anna,results-without-desktop-software,158400,1840,"Goal: ...
+"Import race data",Story,High,anna,results-without-desktop-software,158400,1840,"Task: ...
 Requirements: req-results-002
-Steps:
+Work steps:
 * ...
-Plan: {{pm/en/2026-Q4/tickets/2026-11-02-import-race-data.md}}"
+Plan: {{pm/en/2026-Q4/tickets/014-import-race-data.md}}"
 ```
 
 - `Summary` — عنوان تیکت با واژه‌ها، نه به شکل kebab case
@@ -115,7 +115,7 @@ Plan: {{pm/en/2026-Q4/tickets/2026-11-02-import-race-data.md}}"
   روز × 3600. با 8 ساعت، 5.5 روز → `158400`؛ با 7.5 ساعت → `148500`.
   Jira آن را با طول روز کاری خودش نشان می‌دهد
 - `Sprint` — شناسهٔ عددی اسپرینت، هرگز نام آن؛ بدون اسپرینت ستون را حذف کن
-- `Description` — هدف، نیازمندی‌ها با شناسه، گام‌ها و مسیر فایل برنامه؛
+- `Description` — وظیفه، نیازمندی‌ها با شناسه، گام‌های کار و مسیر فایل برنامه؛
   بدون فایل برنامه، سطر `charts/schedule.md`. Jira Data Center و Server
   نشانه‌گذاری ویکی (wiki markup) را نمایش می‌دهند: آیتم‌های فهرست را با
   `* ` بنویس، و مسیرها، نام فایل‌ها و شناسه‌های دارای `_` یا آکولاد را در
@@ -142,8 +142,9 @@ Plan: {{pm/en/2026-Q4/tickets/2026-11-02-import-race-data.md}}"
 
 وقتی کاربر فایل را وارد کرد و درخواست کرد، کلیدهای Jira را بازنویسی کن:
 
-- نام هر فایل تیکت خروجی‌گرفته را از `<date>-<title>.md` به
-  `<date>-<key>-<title>.md` تغییر بده، کلید با حروف کوچک، و کلید را در سطر
+- نام هر فایل تیکت خروجی‌گرفته را از `<nnn>-<title>.md` به
+  `<key>-<title>.md` تغییر بده، و نام فایل قدیمی‌تر را از `<date>-<title>.md`
+  به `<date>-<key>-<title>.md`، کلید با حروف کوچک، و کلید را در سطر
   عنوانش بگذار: `# CDM-1800: Import race data`
 - تیکتی که فایل نداشت اکنون یکی می‌گیرد،
   [راهنمای مخزن PM](pm-repo-guide.md#write-the-ticket-file) را ببین

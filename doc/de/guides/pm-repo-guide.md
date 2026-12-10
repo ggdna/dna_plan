@@ -327,10 +327,13 @@ root
 
 ## Die Dateien benennen <a id="name-the-files"></a>
 
-- Stelle Ticket- und Bug-Dateien das Datum voran: `<yyyy>-<mm>-<dd>-`
-- Füge die Ticket-ID in Kleinbuchstaben hinzu: `cdm-1317`
-- Schließe mit dem Titel in englischem Kebab-Case ab:
-  `2026-09-10-cdm-1317-infrastructure-discovery-server.md`
+- Benenne ein Ticket `<nnn>-<title>.md`, siehe
+  [Die Ticket-Datei schreiben](#write-the-ticket-file), z. B.
+  `014-show-the-results-list.md`
+- Stelle Bug-Dateien das Datum voran: `<yyyy>-<mm>-<dd>-`, dann die ID in
+  Kleinbuchstaben und den Titel in englischem Kebab-Case:
+  `2026-09-10-cdm-1317-infrastructure-discovery-server.md`. Ältere
+  Ticket-Dateien heißen genauso und behalten ihren Namen
 - Benenne Ziele, Anforderungsbereiche, Themen, UX-Dateien,
   Architekturdateien und Diagramme nach ihrem Thema, in englischem
   Kebab-Case
@@ -529,53 +532,142 @@ aktuellen Quartals in Takt:
 
 ## Ein Ticket planen <a id="plan-a-ticket"></a>
 
-Lege das Ziel fest: ein Absatz dazu, was erreicht wird und für wen, und
-welchem Ziel des Projekts es dient.
+Die Tickets legen die Entwickler an, die Stories der Product Owner. Ein
+Ticket sagt, wie ein Ziel erreicht wird, auch ein technisches. Es muss
+kein lieferbares Inkrement bauen, und sein Entwickler darf es selbst
+abnehmen.
+
+Lege die Aufgabe fest: ein paar Sätze dazu, was erreicht wird und für
+wen.
 
 Liste die Anforderungen, die das Ticket erfüllt, per ID auf. Deckt keine
 akzeptierte Anforderung die Arbeit ab, halte an und erhebe die
 Anforderungen zuerst mit dem Nutzer, siehe
 [Zuerst die Anforderungen erheben](#engineer-the-requirements-first).
 
-Nenne die betroffenen Repos und was sich in jedem ändert.
+Schreibe messbare Akzeptanzkriterien. Plane die Tests, die jedes
+nachweisen; wo kein automatisierter Test möglich ist, schlage eine
+manuelle Testroutine vor.
 
-Liste die groben Schritte der Reihe nach auf; eine Zeile pro Schritt.
+Liste unter `Noch nicht` auf, was bewusst weggelassen wird, und die
+Arbeitsschritte der Reihe nach, jeden mit seiner Bearbeitung.
+
+Nenne die betroffenen Repos und was sich in jedem ändert, wenn das Ticket
+Code ändert.
 
 Sammle die offenen Fragen; kläre sie mit dem Nutzer vor der Umsetzung.
 
-Verlinke die Ziele, Anforderungen, Entscheidungen und Themen, auf denen der
-Plan beruht.
+Verlinke die Ziele, Anforderungen, Meilensteine, Entscheidungen und
+Themen, auf denen der Plan beruht.
+
+Zeige nach dem Anlegen des Tickets die aktuellen Stories und lass den
+Nutzer die wählen, auf die das Ticket einzahlt, oder `Keine Story`.
+Schreibe die Wahl unter `Zahlt ein auf` und trage das Ticket in den
+Abschnitt `Tickets` der gewählten Story ein.
 
 Lass den Nutzer den Plan prüfen und überarbeite ihn, bis er ihn bestätigt.
 
 ## Die Ticket-Datei schreiben <a id="write-the-ticket-file"></a>
 
-- Lege `pm/<lang>/<quarter>/tickets/<date>-<id>-<title>.md` an
+- Lege `pm/<lang>/<quarter>/tickets/<nnn>-<title>.md` an: die nächste
+  freie dreistellige Nummer des Ordners, den Titel in englischem
+  Kebab-Case, ohne Prefix. Stories und Tickets werden getrennt gezählt
 - Verwende diese Abschnitte in dieser Reihenfolge:
 
 ```markdown
-# <ID>: <Title>
+# <nnn>: <Was zu tun ist, im Imperativ>, damit <Zweck>
 
-## Goal
+## Aufgabe
 
-## Requirements
+<Wer was braucht und wozu; normaler Text, kein Zitat>
 
-## Affected repos
+## Status
 
-## Steps
+| Feld | Wert |
+| ---: | --- |
+| Status: | Todo |
+| Sprint: | <Sprint> |
+| Lead: | <Lead> |
+| Support: | <wer an einem Schritt arbeitet oder Sparring gibt, nicht der Lead> |
+| Abnahme: | <wer das Ticket abnimmt> |
+| Schätzung: | offen |
+| Source: | <wer es angestoßen hat, Datum> |
 
-## Open questions
+## DoR
+
+- ⬜ Eine Schätzung in Personentagen steht im Feld `Schätzung`
+- ⬜ Das Ticket wurde mit Kollegen besprochen
+- ⬜ Alle wichtigen Bestandteile sind vorhanden: Aufgabe, Lead,
+  Akzeptanzkriterien, Arbeitsschritte, Zahlt ein auf
+- ⬜ Das Ticket ist einer Story zugeordnet, oder `Keine Story` ist gewählt
+
+## Akzeptanzkriterien
+
+- [ ] <Messbares Kriterium>
+
+## Noch nicht
+
+- Noch kein <Feature>, siehe Ticket <nnn>
+
+## Arbeitsschritte
+
+- [ ] <Schritt im Imperativ> (Bearbeitung: <Name>, Sparring: <Name>)
+
+## Betroffene Repos
+
+## Zahlt ein auf
+
+- Anforderungen
+  - <Ein Satz, der die Anforderung zusammenfasst>: [<ID>](<Link>)
+- Ziele
+  - <Ziel>
+- Meilensteine
+  - <Meilenstein>
+- Stories
+  - [<Nummer>](../stories/<Datei>.md): <Titel der Story>
+
+## Fragen
+
+- <Frage>
 ```
 
+- **Status** — nicht begonnen, in Arbeit, im Review oder fertig, z. B.
+  `Todo`, `In Arbeit`, `QS`, `Done`; die Werte, die das Repo wählt,
+  bleiben in jeder Sprache gleich. Die Entwickler setzen ihn, nie die KI; Status und Schätzung der
+  Story folgen ihm, siehe
+  [Jede Story im Takt ihrer Tickets halten](#keep-each-story-in-step-with-its-tickets)
+- **Schätzung** — in Personentagen, `offen`, bis geschätzt ist. Frage sie
+  im Review des Tickets ab, sobald es komplett spezifiziert ist, nie beim
+  Anlegen
+- **DoR** — die Definition of Ready zeigt nur offene Punkte: Entferne
+  einen Punkt, sobald er erfüllt ist. Nenne unter dem dritten Punkt jeden
+  fehlenden Bestandteil als eigenen Punkt, z. B.
+  `- ⬜ Akzeptanzkriterien fehlen`. Ohne offene Punkte entfällt der
+  Abschnitt: Ein Ticket ohne `DoR` ist bereit zur Umsetzung. Schreibe
+  `⬜`, keine Checkboxen, die Markdown-Vorschauen durchstreichen
+- **Akzeptanzkriterien** — echte Checkboxen, messbar, in der dritten
+  Person; die Tests des Tickets weisen sie nach
+- **Noch nicht** — jeder Punkt sagt „noch nicht“; nenne das Ticket, das
+  ihn umsetzt
+- **Arbeitsschritte** — eine Checkbox-Liste im Imperativ; ein Schritt hat
+  kein eigenes Ticket
+- **Betroffene Repos** — nur, wenn das Ticket Code-Repos ändert
+- **Stories** — die Story, auf die das Ticket einzahlt, oder
+  `Keine Story` für ein Ticket, das einem technischen Ziel dient
+- **Fragen** — nur, wenn es welche gibt
 - Halte den Plan kurz; schreibe mehr nur bei komplexen Tickets
 - Brich Zeilen bei 80 Zeichen um
 - Bette Mermaid-Diagramme ein, wenn ein Bild mehr sagt als Text
+- Tickets, die vor diesem Aufbau geschrieben wurden, behalten ihren
+  Aufbau und ihren Namen
 
 ## Den Plan lebendig halten <a id="keep-the-plan-alive"></a>
 
 - Aktualisiere den Plan, wenn die Umsetzung von ihm abweicht
-- Verschiebe beantwortete Fragen aus `Open questions` in den Plan oder in
-  eine Entscheidungsdatei
+- Verschiebe beantwortete Fragen aus `Fragen` in den Plan oder in eine
+  Entscheidungsdatei
+- Hake erledigte Arbeitsschritte und erfüllte Akzeptanzkriterien ab und
+  setze den Status, während die Arbeit vorangeht
 - Setze die Anforderungen, die das Ticket erfüllt hat, auf `done`, wenn es
   abgeschlossen ist
 - Markiere das Ticket in `pm/<lang>/<quarter>/charts/schedule.md` mit
