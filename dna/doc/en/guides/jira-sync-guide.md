@@ -116,7 +116,7 @@ stakeholders read the stories and where the sprints are planned.
 | Acceptance criteria | Their own field; checkboxes become `☐` and `☑` |
 | Lead | Assignee, by the Jira names of `team/people.md` |
 | Status | Jira status, along the path of `statuses` |
-| Estimate | The field `fields.estimate`, if set |
+| Estimate | The field `fields.estimate`, if set, e.g. Story Points: the sum of the tickets in person days |
 | The file | A remote link to the file, and the footer |
 | What was synced | An invisible issue property `pmRepo` with the path and hashes of both sides |
 

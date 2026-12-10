@@ -118,7 +118,7 @@ die Stakeholder die Stories, und dort werden die Sprints geplant.
 | Akzeptanzkriterien | Ein eigenes Feld; Checkboxen werden `☐` und `☑` |
 | Lead | Bearbeiter, über die Jira-Namen aus `team/people.md` |
 | Status | Jira-Status, entlang des Wegs aus `statuses` |
-| Schätzung | Das Feld `fields.estimate`, wenn gesetzt |
+| Schätzung | Das Feld `fields.estimate`, wenn gesetzt, z. B. Story Points: die Summe der Tickets in Personentagen |
 | Die Datei | Ein Remote Link auf die Datei, und die Fußzeile |
 | Was übertragen wurde | Eine unsichtbare Issue Property `pmRepo` mit dem Pfad und den Hashes beider Seiten |
 

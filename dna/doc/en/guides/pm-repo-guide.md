@@ -311,10 +311,13 @@ root
 
 ## @files Name the files
 
-- Prefix ticket and bug files with the date: `<yyyy>-<mm>-<dd>-`
-- Add the ticket ID in lower case: `cdm-1317`
-- Finish with the title in English kebab case:
-  `2026-09-10-cdm-1317-infrastructure-discovery-server.md`
+- Name a ticket `<nnn>-<title>.md`, see
+  [Write the ticket file](#write-the-ticket-file), e.g.
+  `014-show-the-results-list.md`
+- Prefix bug files with the date: `<yyyy>-<mm>-<dd>-`, then the ID in
+  lower case and the title in English kebab case:
+  `2026-09-10-cdm-1317-infrastructure-discovery-server.md`. Older ticket
+  files are named the same way and keep their name
 - Name goals, requirement areas, topics, ux files, architecture files and diagrams by their
   topic, in English kebab case
 - Name reports `<name>.md` and exports `<yyyy>-<mm>-<dd>-<name>-sprint.csv`,
@@ -500,51 +503,136 @@ brings every story of the current quarter in step before each sync:
 
 ## @ticket Plan a ticket
 
-Set the goal: one paragraph on what is achieved and for whom, and which
-goal of the project it serves.
+The developers create the tickets; the Product Owner creates the stories.
+A ticket says how a goal is reached, a technical goal included. It need
+not build a deliverable increment, and its developer may sign it off.
+
+Set the task: a few sentences on what is achieved and for whom.
 
 List the requirements the ticket fulfils by ID. If no accepted requirement
 covers the work, stop and engineer the requirements with the user first,
 see [Engineer the requirements first](#engineer-the-requirements-first).
 
-Name the affected repos and what changes in each one.
+Write measurable acceptance criteria. Plan the tests that prove each one;
+where no automated test is possible, propose a manual test routine.
 
-List the rough steps in order; one line per step.
+List what is left out on purpose under `Not yet`, and the work steps in
+order, each with who works on it.
+
+Name the affected repos and what changes in each one, if the ticket
+changes code.
 
 Collect the open questions; decide them with the user before implementing.
 
-Link the goals, requirements, decisions and topics the plan rests on.
+Link the goals, requirements, milestones, decisions and topics the plan
+rests on.
+
+After creating the ticket, show the current stories and let the user
+choose the one the ticket contributes to, or `No story`. Write the choice
+under `Contributes to` and add the ticket to the section `Tickets` of the
+chosen story.
 
 Let the user review the plan and revise it until they confirm it.
 
 ## @ticket-file Write the ticket file
 
-- Create `pm/<lang>/<quarter>/tickets/<date>-<id>-<title>.md`
+- Create `pm/<lang>/<quarter>/tickets/<nnn>-<title>.md`: the next free
+  three-digit number of the folder, the title in English kebab case,
+  without a prefix. Stories and tickets are numbered apart
 - Use these sections, in this order:
 
 ```markdown
-# <ID>: <Title>
+# <nnn>: <What to do, in the imperative>, so that <purpose>
 
-## Goal
+## Task
 
-## Requirements
+<Who needs what, and what for; plain text, not a quote>
+
+## Status
+
+| Field | Value |
+| ---: | --- |
+| Status: | Todo |
+| Sprint: | <sprint> |
+| Lead: | <lead> |
+| Support: | <who works or spars on a step, not the lead> |
+| Sign-off: | <who signs the ticket off> |
+| Estimate: | open |
+| Source: | <who asked for it, date> |
+
+## DoR
+
+- ⬜ An estimate in person days is in the field `Estimate`
+- ⬜ The ticket was discussed with colleagues
+- ⬜ All important parts are there: task, lead, acceptance criteria, work
+  steps, contributes to
+- ⬜ The ticket is assigned to a story, or `No story` is chosen
+
+## Acceptance criteria
+
+- [ ] <Measurable criterion>
+
+## Not yet
+
+- Not yet <feature>, see ticket <nnn>
+
+## Work steps
+
+- [ ] <Step in the imperative> (Work: <name>, Sparring: <name>)
 
 ## Affected repos
 
-## Steps
+## Contributes to
 
-## Open questions
+- Requirements
+  - <One sentence that sums up the requirement>: [<ID>](<link>)
+- Goals
+  - <Goal>
+- Milestones
+  - <Milestone>
+- Stories
+  - [<number>](../stories/<file>.md): <title of the story>
+
+## Questions
+
+- <Question>
 ```
 
+- **Status** — not started, in progress, in review or done, e.g. `Todo`,
+  `In progress`, `Review`, `Done`; the values the repo picks stay the
+  same in every language. The developers set it, never the AI; the status and the
+  estimate of the story follow it, see
+  [Keep each story in step with its tickets](#keep-each-story-in-step-with-its-tickets)
+- **Estimate** — in person days, `open` until it is estimated. Ask for it
+  in the review of the ticket, once the ticket is fully specified, never
+  when it is created
+- **DoR** — the definition of ready lists only the open points: remove a
+  point once it is met. Under the third point, name each missing part as
+  a point of its own, e.g. `- ⬜ Acceptance criteria are missing`. Without
+  open points the section goes away: a ticket without `DoR` is ready for
+  implementation. Write `⬜`, not checkboxes, which Markdown previews
+  strike through
+- **Acceptance criteria** — real checkboxes, measurable, in the third
+  person; the tests of the ticket prove them
+- **Not yet** — each point says "not yet"; name the ticket that does it
+- **Work steps** — a checkbox list in the imperative; a step has no
+  ticket of its own
+- **Affected repos** — only when the ticket changes code repos
+- **Stories** — the story the ticket contributes to, or `No story` for a
+  ticket that serves a technical goal
+- **Questions** — only when there are any
 - Keep the plan short; write more only for complex tickets
 - Wrap lines at 80 characters
 - Embed mermaid diagrams when a picture says more than text
+- Tickets written before this structure keep theirs and their name
 
 ## @plan Keep the plan alive
 
 - Update the plan when the implementation deviates from it
-- Move answered questions from `Open questions` into the plan or into a
+- Move answered questions from `Questions` into the plan or into a
   decision file
+- Tick the work steps and acceptance criteria that are done, and set the
+  status as the work goes on
 - Set the requirements the ticket fulfilled to `done` when it is finished
 - Mark the ticket `done` in `pm/<lang>/<quarter>/charts/schedule.md`, if the project
   has one

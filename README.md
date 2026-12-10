@@ -9,7 +9,10 @@ repo and the seven layers of product design.
   repo is structured — `doc/<lang>` for the documentation, everything
   planned in one folder per language and quarter, `pm/<lang>/<yyyy>-Q<n>`,
   and what still holds is copied into the next quarter; and how tickets and
-  quarters are planned in it. `dna_gg`'s ticket workflow reads
+  quarters are planned in it. A ticket file `<nnn>-<title>.md` has a task,
+  a status table with status and estimate, a definition of ready that
+  lists only the open points, acceptance criteria, `Not yet`, work steps
+  as checkboxes and the story it contributes to. `dna_gg`'s ticket workflow reads
   it when present
 - `dna/doc/en/guides/requirements-guide.md` — how the requirements are engineered
   together with the user, before any ticket
