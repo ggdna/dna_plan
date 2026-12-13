@@ -15,7 +15,7 @@
       "ecosystem": null,
       "resolvedVersion": null,
       "via": null,
-      "hash": "0xef52228a263f413c"
+      "hash": "0x15699475c10d4187"
     }
   ],
   "claude": {
@@ -30,11 +30,15 @@
   "instances": [
     {
       "path": ".claude/CLAUDE_dna_plan.md",
-      "hash": "0x4fd9e928baae4c35"
+      "hash": "0x3ff3ac26945282c2"
+    },
+    {
+      "path": ".claude/skills/gg-epic/SKILL.md",
+      "hash": "0xb0ef9d4eab9b184b"
     },
     {
       "path": ".claude/skills/gg-plan-intro/SKILL.md",
-      "hash": "0x30620b2ce94b2d56"
+      "hash": "0x8462af623d5b24eb"
     },
     {
       "path": ".claude/skills/gg-plan-report/SKILL.md",
@@ -49,16 +53,12 @@
       "hash": "0xc969af29565ca6b2"
     },
     {
-      "path": ".claude/skills/gg-story/SKILL.md",
-      "hash": "0x877cded673689164"
-    },
-    {
       "path": ".pubignore",
       "hash": "0x78245ac152d6efaa"
     },
     {
       "path": "doc/de/guides/pm-repo-guide.md",
-      "hash": "0x6c47badf12ac36a5"
+      "hash": "0x96cb204a87acc7ff"
     },
     {
       "path": "doc/de/guides/report-guide.md",
@@ -74,7 +74,7 @@
     },
     {
       "path": "doc/en/guides/pm-repo-guide.md",
-      "hash": "0x2e098376f3db253d"
+      "hash": "0x29da0688abd3595f"
     },
     {
       "path": "doc/en/guides/report-guide.md",
@@ -90,7 +90,7 @@
     },
     {
       "path": "doc/fa/guides/pm-repo-guide.md",
-      "hash": "0x81d603fc52a0368e"
+      "hash": "0xd2b1ae9358bf8654"
     },
     {
       "path": "doc/fa/guides/report-guide.md",

@@ -24,8 +24,8 @@ planning rules are in `doc/en/guides/pm-repo-guide.md`. When you plan in one:
   every language it ships, whatever the repo keeps; never edit them
 - The people and their roles are in `team` of the current quarter. When
   the user asks what to tell someone, offer `/gg-plan-report`
-- A story takes its estimate and its status from its tickets: never
-  estimate a story or move it by hand; when a ticket changes its status
-  or estimate, or has no story, offer `/gg-story`
+- An epic takes its estimate and its status from its tickets: never
+  estimate an epic or move it by hand; when a ticket changes its status
+  or estimate, or has no epic, offer `/gg-epic`
 
 `/gg-plan-intro` lists the planning skills and says which one comes next.
