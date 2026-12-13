@@ -12,7 +12,7 @@ repo and the seven layers of product design.
   quarters are planned in it. A ticket file `<nnn>-<title>.md` has a task,
   a status table with status and estimate, a definition of ready that
   lists only the open points, acceptance criteria, `Not yet`, work steps
-  as checkboxes and the story it contributes to. `dna_gg`'s ticket workflow reads
+  as checkboxes and the epic it contributes to. `dna_gg`'s ticket workflow reads
   it when present
 - `dna/doc/en/guides/requirements-guide.md` — how the requirements are engineered
   together with the user, before any ticket
@@ -23,15 +23,15 @@ repo and the seven layers of product design.
   `CLAUDE.md` next to the ones of the other layers (helix 1.13 or newer)
 - `dna/doc/en/guides/report-guide.md` — how each person gets a quarterly report
   in `pm/<lang>/<yyyy>-Q<n>/reports`, with points to tick once they are communicated
-- User stories: each story takes its estimate and its status from its
-  tickets, and stories are proposed for tickets that have none
-  (`dna/doc/en/guides/pm-repo-guide.md`). Stories and tickets stay in
+- Epics: each epic takes its estimate and its status from its
+  tickets, and epics are proposed for tickets that have none
+  (`dna/doc/en/guides/pm-repo-guide.md`). Epics and tickets stay in
   the repo
 - Skills: `/gg-plan-intro` lists the planning skills and names the next
   step, `/gg-plan-requirements` runs the requirements engineering,
   `/gg-plan-schedule` the time plan, `/gg-plan-report` the reports and
-  `/gg-story` the stories: estimate and status from the tickets, new
-  stories from tickets without one
+  `/gg-epic` the epics: estimate and status from the tickets, new
+  epics from tickets without one
 
 A PM repo keeps every file in each of its languages, set by the variable
 `dnaLanguages` of `dna_translate` (default `en`, e.g. `en,de,fa`). The
@@ -49,7 +49,7 @@ this structure: run `dart run <path>/tool/migrate_doc_structure.dart` in
 its root, `--dry-run` first, and read the README afterwards: link texts
 that name an old path keep their text. Paths to moved files in code and
 config files, like `'doc/svg/x.svg'` in a test, and in the text of
-markdown files, like CLAUDE.md, are rewritten too. It also moves `decisions`, `topics`
+markdown files, like CLAUDE.md, are rewritten too. It also renames `stories` to `epics` and moves `decisions`, `topics`
 and `ux` out of a `concepts` folder into their quarter folder, in `doc` as
 well as in quarters that are in `pm` already. A code repo keeps only its blog in
 `pm/`; a repo whose name ends in `_pm` or `-pm` counts as PM repo, `--pm`
@@ -80,9 +80,9 @@ A consuming repo replaces a tagged section with a sidecar
 | `dna/doc/en/guides/pm-repo-guide.md`           | `@tools`              | Keep the plan in the repo |
 | `dna/dot-claude/skills/gg-plan-intro/SKILL.md` | `@tools`              | Keep the plan in the repo |
 
-`@tools` says that stories and tickets stay in the repo; a layer that
+`@tools` says that epics and tickets stay in the repo; a layer that
 connects a tool outside the repo replaces it in both files, together
-with `dna/dot-claude/skills/gg-story/SKILL.md`.
+with `dna/dot-claude/skills/gg-epic/SKILL.md`.
 
 Keep the heading of a replaced section: other guides link to it. Example
 `dna/doc/en/guides/pm-repo-guide.overrides.md`:

@@ -14,8 +14,8 @@ if any.
 - `/gg-plan-schedule` — cuts the requirements into tickets, estimates them
   and draws the time plan as a Gantt chart, optionally against a target
   date
-- `/gg-story` — takes the estimate and status of each user story from
-  its tickets and proposes stories for tickets that have none
+- `/gg-epic` — takes the estimate and status of each epic from
+  its tickets and proposes epics for tickets that have none
 - `/gg-plan-report` — collects what each person needs to hear into their
   quarterly report, as points to tick off
 
@@ -37,14 +37,14 @@ next step:
 - Requirements, no schedule, and the user wants a time plan or names a
   target date → `/gg-plan-schedule`
 - Requirements accepted → plan the tickets
-- Tickets that changed their status or estimate, or tickets no story
-  links → `/gg-story`
+- Tickets that changed their status or estimate, or tickets no epic
+  links → `/gg-epic`
 - Changes since the newest report point, or no report for the current
   quarter yet → `/gg-plan-report`
 
 ## @tools Keep the plan in the repo
 
-- Stories and tickets stay in the repo; no skill sends them to a tool
+- Epics and tickets stay in the repo; no skill sends them to a tool
   outside it
 
 ## @important Important

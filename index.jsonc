@@ -9,14 +9,14 @@
   "name": "dna_plan",
 
   // 1-2 sentence summary about this repo.
-  "summary": "DNA layer for planning in a project management repo: guides, /gg-plan-* skills and /gg-story (stories: estimate and status from their tickets, proposals from tickets); sections @write-requirements and @tools overridable. pub dna_plan, npm @ggdna/dna-plan.",
+  "summary": "DNA layer for planning in a project management repo: guides, /gg-plan-* skills and /gg-epic (epics: estimate and status from their tickets, proposals from tickets); sections @write-requirements and @tools overridable. pub dna_plan, npm @ggdna/dna-plan.",
 
   // 1-3 bullet points: the problem space.
   "domain": [
     "project management repo: structure, goals, requirements, team, quarters",
     "requirements engineering, time plan with Gantt chart",
     "quarterly reports per person",
-    "user stories: estimate as sum of tickets, status from tickets, derived from tickets",
+    "epics: estimate as sum of tickets, status from tickets, derived from tickets",
   ],
 
   // The repos this one depends on and the repos depending on it.
@@ -30,7 +30,7 @@
     // "<repo-b>": "why / API"
     "usedBy": {
       "project management repos": "layer, e.g. rljson/pm",
-      "dna_jira": "parent layer; overrides @tools and /gg-story with the Jira sync",
+      "dna_jira": "parent layer; overrides @tools and /gg-epic with the Jira sync",
     },
   },
 }

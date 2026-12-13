@@ -16,7 +16,8 @@
 // by the date of each post, the rest into the newest quarter. Inside a
 // quarter `decisions`, `topics` and `ux` lie directly in the quarter folder:
 // the ones of a `concepts/` folder move up one level, also in quarters that
-// are in `pm/<lang>/` already, and `schedule.md` moves to `charts/`. Everything else of `doc` moves to
+// are in `pm/<lang>/` already, `stories/` is renamed to `epics/`, and
+// `schedule.md` moves to `charts/`. Everything else of `doc` moves to
 // `doc/<lang>/`; `doc/guides` and `doc/templates` belong to the DNA and are
 // left alone. Relative markdown links are rewritten, and the run fails when
 // it turns a working link into a dead one. Paths to moved files and folders
@@ -89,12 +90,14 @@ const _quarterKinds = {
   'bugs',
   'charts',
   'decisions',
+  'epics',
   'exports',
   'goals',
   'meetings',
   'prompts',
   'reports',
   'requirements',
+  'stories',
   'team',
   'tickets',
   'topics',
@@ -438,9 +441,12 @@ const _conceptKinds = {'decisions', 'topics', 'ux'};
 
 /// Maps a path inside a quarter to its place in the new quarter layout:
 /// decisions, topics and ux lie directly in the quarter, the schedule in
-/// `charts/`.
+/// `charts/`, the user stories of `stories/` are the epics of `epics/`.
 String _inQuarter(String rest) {
   final parts = rest.split('/');
+  if (parts.length > 1 && parts.first == 'stories') {
+    return ['epics', ...parts.skip(1)].join('/');
+  }
   if (parts.length > 2 &&
       parts.first == 'concepts' &&
       _conceptKinds.contains(parts[1])) {
@@ -451,13 +457,17 @@ String _inQuarter(String rest) {
 }
 
 /// Moves `concepts/decisions`, `concepts/topics` and `concepts/ux` of the
-/// quarters in `pm/<lang>/` up into their quarter folder.
+/// quarters in `pm/<lang>/` up into their quarter folder, and `stories/`
+/// to `epics/`.
 void _planPmQuarters() {
   for (final langDir in _subDirs('pm')) {
     if (!_isLang(_base(langDir))) continue;
     for (final quarterDir in _subDirs(langDir)) {
       if (!_quarterRe.hasMatch(_base(quarterDir))) continue;
-      for (final f in _files('$quarterDir/concepts')) {
+      for (final f in [
+        ..._files('$quarterDir/concepts'),
+        ..._files('$quarterDir/stories'),
+      ]) {
         final rest = f.substring('$quarterDir/'.length);
         _planFile(f, '$quarterDir/${_inQuarter(rest)}');
       }
