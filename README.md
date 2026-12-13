@@ -23,21 +23,15 @@ repo and the seven layers of product design.
   `CLAUDE.md` next to the ones of the other layers (helix 1.13 or newer)
 - `dna/doc/en/guides/report-guide.md` — how each person gets a quarterly report
   in `pm/<lang>/<yyyy>-Q<n>/reports`, with points to tick once they are communicated
-- `dna/doc/en/guides/jira-export-guide.md` — how the next tickets of one person,
-  one sprint's worth, are exported as a CSV file for Jira
-- `dna/doc/en/guides/jira-sync-guide.md` — how the user stories are
-  synced with Jira Data Center in both directions with `gg jira`: only
-  stories go to Jira, tickets stay in the repo. The project's settings
-  are in `jira.jsonc`, the token in `JIRA_TOKEN`; `gg jira token` tells
-  how to set it up. Before each sync the estimate and the status of every
-  story are taken from its tickets, and stories are proposed for tickets
-  that have none (`dna/doc/en/guides/pm-repo-guide.md`)
+- User stories: each story takes its estimate and its status from its
+  tickets, and stories are proposed for tickets that have none
+  (`dna/doc/en/guides/pm-repo-guide.md`). Stories and tickets stay in
+  the repo
 - Skills: `/gg-plan-intro` lists the planning skills and names the next
   step, `/gg-plan-requirements` runs the requirements engineering,
-  `/gg-plan-schedule` the time plan, `/gg-plan-report` the reports,
-  `/gg-plan-jira-export` the Jira export and `/gg-story` the stories:
-  estimate and status from the tickets, new stories from tickets without
-  one, and the sync with Jira
+  `/gg-plan-schedule` the time plan, `/gg-plan-report` the reports and
+  `/gg-story` the stories: estimate and status from the tickets, new
+  stories from tickets without one
 
 A PM repo keeps every file in each of its languages, set by the variable
 `dnaLanguages` of `dna_translate` (default `en`, e.g. `en,de,fa`). The
@@ -80,9 +74,15 @@ A consuming repo replaces a tagged section with a sidecar
 `<file>.overrides.md` at the same path in its own `dna/` folder, see
 [helix](https://github.com/ggdna/helix):
 
-| File                                 | Tag                   | Section                |
-| ------------------------------------ | --------------------- | ---------------------- |
-| `dna/doc/en/guides/pm-repo-guide.md` | `@write-requirements` | Write the requirements |
+| File                                           | Tag                   | Section                   |
+| ---------------------------------------------- | --------------------- | ------------------------- |
+| `dna/doc/en/guides/pm-repo-guide.md`           | `@write-requirements` | Write the requirements    |
+| `dna/doc/en/guides/pm-repo-guide.md`           | `@tools`              | Keep the plan in the repo |
+| `dna/dot-claude/skills/gg-plan-intro/SKILL.md` | `@tools`              | Keep the plan in the repo |
+
+`@tools` says that stories and tickets stay in the repo; a layer that
+connects a tool outside the repo replaces it in both files, together
+with `dna/dot-claude/skills/gg-story/SKILL.md`.
 
 Keep the heading of a replaced section: other guides link to it. Example
 `dna/doc/en/guides/pm-repo-guide.overrides.md`:

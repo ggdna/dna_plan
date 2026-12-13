@@ -44,8 +44,6 @@ root
 | | | | |-schedule.md
 | | | |-decisions
 | | | | |-000-index.md
-| | | |-exports
-| | | | |-2026-09-10-anna-sprint.csv
 | | | |-goals
 | | | | |-results-without-desktop-software.md
 | | | |-meetings
@@ -57,7 +55,7 @@ root
 | | | | |-results.md
 | | | |-stories
 | | | | |-000-index.md
-| | | | |-abc-7-anna-sees-the-results.md
+| | | | |-007-anna-sees-the-results.md
 | | | |-team
 | | | | |-people.md
 | | | | |-roles.md
@@ -70,7 +68,6 @@ root
 | |-de
 | | |-2026-Q3
 | | | |-...
-|-jira.jsonc
 |-README.md
 |-README.de.md
 ```
@@ -89,8 +86,6 @@ root
   see [Start a quarter](#start-a-quarter)
 - `doc/<lang>/guides` and `doc/<lang>/templates` come from the DNA layers;
   never edit them
-- `jira.jsonc` — the settings of the Jira sync, only in a repo that
-  syncs its stories
 - `README.md` names the project and links to the current quarter, its
   active goals and its requirements
 - `architecture` — the target picture of the system: `architecture.md`
@@ -102,8 +97,6 @@ root
   quarter, see [Draw charts](#draw-charts)
 - `decisions` — one file per decision, `000-index.md` lists them, see
   [Write topics, decisions and ux](#write-topics-decisions-and-ux)
-- `exports` — CSV files of tickets for Jira, see
-  [Export tickets to Jira](#export-tickets-to-jira)
 - `goals` — what the project wants to achieve and for whom; one file per
   goal, see below
 - `meetings` — one file per meeting, see
@@ -116,9 +109,7 @@ root
   see below
 - `stories` — one file per user story, `000-index.md` lists them; a
   story links its tickets and takes its estimate and status from them,
-  see [Keep each story in step with its tickets](#keep-each-story-in-step-with-its-tickets);
-  only stories go to Jira, see
-  [Sync the stories with Jira](#sync-the-stories-with-jira)
+  see [Keep each story in step with its tickets](#keep-each-story-in-step-with-its-tickets)
 - `team` — who works on the project and in which roles, see
   [Know the team](#know-the-team)
 - `tickets` — one plan file per ticket
@@ -236,8 +227,8 @@ root
 
 - The section title is the first name; the file names of the person use
   it in lower case kebab case: `anna`
-- `Areas` — what the person takes care of: features, topics, repos. The
-  Jira export matches tickets to people by them
+- `Areas` — what the person takes care of: features, topics, repos. Tickets
+  are matched to people by them
 - `Days per week` — how much of the week the person works on the project
 - `Jira` — the name Jira knows the person by: the user name on Jira Data
   Center or Server, e.g. `anna`, the Atlassian account ID on Jira Cloud;
@@ -268,7 +259,7 @@ root
   internals such as code, open decisions or estimates
 - One person may have several roles, so may be listed under several of
   them; their report covers all of them
-- Ask the user for the team before the first report or export; never
+- Ask the user for the team before the first report; never
   guess people or roles
 - Keep only first names, areas and roles in `team`, besides the Jira
   account and the git user names; no contact data
@@ -320,8 +311,7 @@ root
   files are named the same way and keep their name
 - Name goals, requirement areas, topics, ux files, architecture files and diagrams by their
   topic, in English kebab case
-- Name reports `<name>.md` and exports `<yyyy>-<mm>-<dd>-<name>-sprint.csv`,
-  `<name>` being the first name in lower case kebab case
+- Name reports `<name>.md`, `<name>` being the first name in lower case kebab case
 - Keep the English file names in every language
 
 ## @meetings Keep the meetings
@@ -379,8 +369,6 @@ root
   every copy stays readable for tools
 - Keep all copies equal in content and structure; a ticked point in a
   report is ticked in all of them
-- Translate the exports too: the summaries and descriptions, never the
-  header row, the keys, the IDs or the names, so Jira imports each of them
 - The guides and templates come from the DNA layers in every language;
   never translate or edit them
 
@@ -392,18 +380,6 @@ root
 - The [report guide](report-guide.md) says how, `/gg-plan-report` runs it: it
   collects what changed for the roles and areas of the person, appends it
   and starts the file of a new quarter with the open points carried over
-
-## @export Export tickets to Jira
-
-- Export the next tickets of one person as a CSV file Jira imports:
-  `pm/<lang>/<quarter>/exports/<yyyy>-<mm>-<dd>-<name>-sprint.csv`
-- The [Jira export guide](jira-export-guide.md) says how,
-  `/gg-plan-jira-export` runs it: it matches the open tickets without a Jira
-  key to the person by their areas, fills one sprint by the estimates and
-  writes the file
-- The person is assigned at export time only, never in the ticket file
-- A repo that syncs its stories with Jira, it has `jira.jsonc`,
-  exports no tickets: only stories go to Jira
 
 ## @stories Derive the stories from the tickets
 
@@ -430,14 +406,12 @@ tickets. `/gg-story` offers it whenever tickets have no story yet:
 - Write an accepted story in every language with a preliminary number,
   the next free one in `stories`, add it to `000-index.md`, and name it
   under `Contributes to` of each of its tickets
-- A new story reaches Jira only when the Product Owner approves it in
-  the sync, see [Sync the stories with Jira](#sync-the-stories-with-jira)
 
 ## @story-tickets Keep each story in step with its tickets
 
 A story is not estimated and not moved by hand: its estimate and its
 status follow the tickets it links in its section `Tickets`. `/gg-story`
-brings every story of the current quarter in step before each sync:
+brings every story of the current quarter in step on every run:
 
 - **Estimate** — the sum of the estimates of its tickets, in person
   days. A ticket gives its estimate in the field `Estimate` of its
@@ -459,26 +433,12 @@ brings every story of the current quarter in step before each sync:
   `done`; they stay the same in every language
 - Write the result into every language copy, the numbers and words in
   the language of the copy
-- Show what changed, story by story. A story that is in Jira and whose
-  only change is its estimate or status goes to Jira without asking:
-  `gg jira push` moves the issue along the statuses of `jira.jsonc`, so
-  a story whose tickets are all done is closed in Jira too. Give every
-  story status a path in `statuses` there
+- Show what changed, story by story
 
-## @jira-sync Sync the stories with Jira
+## @tools Keep the plan in the repo
 
-- Only user stories go to Jira; tickets stay in the repo, and a story
-  links its tickets
-- The [Jira sync guide](jira-sync-guide.md) says how,
-  `/gg-story` runs it: it brings the estimate and status of every story
-  in step with its tickets, offers stories for the tickets that have
-  none, shows what is new or changed on each side, works the Jira changes
-  into the stories, lets the Product Owner approve
-  what goes to Jira and pushes it with `gg jira push`
-- The Product Owner or the project lead runs the sync, never a
-  developer
-- A new story gets the key Jira gives it in its file name, its title
-  line and every link to it
+- Stories and tickets live in the repo only; it is the source of
+  truth for both, no tool outside it holds a copy
 
 ## @layers Use the design layers
 
@@ -675,7 +635,7 @@ schedule and not all its requirements are `done`; ask the user when in
 doubt. This is the only change to an older quarter.
 
 Leave the rest where it was written: topics, decision files, finished
-tickets, blog posts, meetings, prompts, exports and the charts other than
+tickets, blog posts, meetings, prompts and the charts other than
 the schedule. The new quarter starts without
 them and links to them in the older quarter, e.g.
 `../../2026-Q4/decisions/design-001.md`.
