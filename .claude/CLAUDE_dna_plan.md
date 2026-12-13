@@ -23,13 +23,7 @@ planning rules are in `doc/en/guides/pm-repo-guide.md`. When you plan in one:
   copies in the same commit. The guides and templates of the DNA come in
   every language it ships, whatever the repo keeps; never edit them
 - The people and their roles are in `team` of the current quarter. When
-  the user asks what to tell someone, offer `/gg-plan-report`; when they
-  want tickets in Jira or plan the next sprint of a person, offer
-  `/gg-plan-jira-export`
-- A repo with `jira.jsonc` syncs its user stories with Jira: only stories
-  go to Jira, tickets stay in the repo. When the user wants stories in
-  Jira or the changes from Jira, offer `/gg-story`, and never
-  export tickets there
+  the user asks what to tell someone, offer `/gg-plan-report`
 - A story takes its estimate and its status from its tickets: never
   estimate a story or move it by hand; when a ticket changes its status
   or estimate, or has no story, offer `/gg-story`

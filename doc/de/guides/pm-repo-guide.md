@@ -45,8 +45,6 @@ root
 | | | | |-schedule.md
 | | | |-decisions
 | | | | |-000-index.md
-| | | |-exports
-| | | | |-2026-09-10-anna-sprint.csv
 | | | |-goals
 | | | | |-results-without-desktop-software.md
 | | | |-meetings
@@ -58,7 +56,7 @@ root
 | | | | |-results.md
 | | | |-stories
 | | | | |-000-index.md
-| | | | |-abc-7-anna-sees-the-results.md
+| | | | |-007-anna-sees-the-results.md
 | | | |-team
 | | | | |-people.md
 | | | | |-roles.md
@@ -71,7 +69,6 @@ root
 | |-de
 | | |-2026-Q3
 | | | |-...
-|-jira.jsonc
 |-README.md
 |-README.de.md
 ```
@@ -90,8 +87,6 @@ root
   [Ein Quartal beginnen](#start-a-quarter)
 - `doc/<lang>/guides` und `doc/<lang>/templates` kommen aus den
   DNA-Schichten; bearbeite sie nie
-- `jira.jsonc` — die Einstellungen des Jira-Syncs, nur in einem Repo,
-  das seine Stories abgleicht
 - `README.md` nennt das Projekt und verlinkt das aktuelle Quartal, seine
   aktiven Ziele und seine Anforderungen
 - `architecture` — das Zielbild des Systems: `architecture.md` plus
@@ -105,8 +100,6 @@ root
   Quartals, siehe [Diagramme zeichnen](#draw-charts)
 - `decisions` — eine Datei pro Entscheidung, `000-index.md` listet sie,
   siehe [Topics, Entscheidungen und UX schreiben](#write-topics-decisions-and-ux)
-- `exports` — CSV-Dateien mit Tickets für Jira, siehe
-  [Tickets nach Jira exportieren](#export-tickets-to-jira)
 - `goals` — was das Projekt erreichen will und für wen; eine Datei pro
   Ziel, siehe unten
 - `meetings` — eine Datei pro Besprechung, siehe
@@ -121,9 +114,7 @@ root
 - `stories` — eine Datei pro User Story, `000-index.md` listet sie
   auf; eine Story verlinkt ihre Tickets und nimmt Schätzung und Status
   von ihnen, siehe
-  [Jede Story im Takt ihrer Tickets halten](#keep-each-story-in-step-with-its-tickets);
-  nur Stories gehen nach Jira, siehe
-  [Die Stories mit Jira abgleichen](#sync-the-stories-with-jira)
+  [Jede Story im Takt ihrer Tickets halten](#keep-each-story-in-step-with-its-tickets)
 - `team` — wer am Projekt arbeitet und in welchen Rollen, siehe
   [Das Team kennen](#know-the-team)
 - `tickets` — eine Plan-Datei pro Ticket
@@ -251,8 +242,8 @@ root
 
 - Der Abschnittstitel ist der Vorname; die Dateinamen der Person
   verwenden ihn in Kleinbuchstaben und Kebab-Case: `anna`
-- `Areas` — worum sich die Person kümmert: Features, Themen, Repos. Der
-  Jira-Export ordnet Tickets darüber Personen zu
+- `Areas` — worum sich die Person kümmert: Features, Themen, Repos. Darüber
+  werden Tickets Personen zugeordnet
 - `Days per week` — wie viel der Woche die Person am Projekt arbeitet
 - `Jira` — der Name, unter dem Jira die Person kennt: der Benutzername auf
   Jira Data Center oder Server, z. B. `anna`, die Atlassian-Konto-ID auf
@@ -282,7 +273,7 @@ root
   nie von Interna wie Code, offenen Entscheidungen oder Schätzungen
 - Eine Person kann mehrere Rollen haben und daher unter mehreren
   aufgeführt sein; ihr Bericht deckt alle ab
-- Frage den Nutzer vor dem ersten Bericht oder Export nach dem Team; rate
+- Frage den Nutzer vor dem ersten Bericht nach dem Team; rate
   nie Personen oder Rollen
 - Halte in `team` nur Vornamen, Bereiche und Rollen fest, außerdem das
   Jira-Konto und die Git-Benutzernamen; keine Kontaktdaten
@@ -337,8 +328,7 @@ root
 - Benenne Ziele, Anforderungsbereiche, Themen, UX-Dateien,
   Architekturdateien und Diagramme nach ihrem Thema, in englischem
   Kebab-Case
-- Benenne Berichte `<name>.md` und Exporte
-  `<yyyy>-<mm>-<dd>-<name>-sprint.csv`, wobei `<name>` der Vorname in
+- Benenne Berichte `<name>.md`, wobei `<name>` der Vorname in
   Kleinbuchstaben und Kebab-Case ist
 - Behalte die englischen Dateinamen in jeder Sprache bei
 
@@ -398,9 +388,6 @@ root
   sind, damit jede Kopie für Werkzeuge lesbar bleibt
 - Halte alle Kopien inhaltlich und strukturell gleich; ein abgehakter
   Punkt in einem Bericht ist in allen abgehakt
-- Übersetze auch die Exporte: die Zusammenfassungen und Beschreibungen,
-  nie die Kopfzeile, die Schlüssel, die IDs oder die Namen, damit Jira
-  jeden davon importiert
 - Die Leitfäden und Vorlagen kommen in jeder Sprache aus den DNA-Schichten;
   übersetze oder bearbeite sie nie
 
@@ -414,19 +401,6 @@ root
   führt es aus: Er sammelt, was sich für die Rollen und Bereiche der Person
   geändert hat, hängt es an und beginnt die Datei eines neuen Quartals mit
   den übernommenen offenen Punkten
-
-## Tickets nach Jira exportieren <a id="export-tickets-to-jira"></a>
-
-- Exportiere die nächsten Tickets einer Person als CSV-Datei, die Jira
-  importiert: `pm/<lang>/<quarter>/exports/<yyyy>-<mm>-<dd>-<name>-sprint.csv`
-- Der [Leitfaden Jira-Export](jira-export-guide.md) sagt, wie,
-  `/gg-plan-jira-export` führt es aus: Er ordnet die offenen Tickets ohne
-  Jira-Schlüssel über ihre Bereiche der Person zu, füllt einen Sprint
-  anhand der Schätzungen und schreibt die Datei
-- Die Person wird nur zum Zeitpunkt des Exports zugewiesen, nie in der
-  Ticket-Datei
-- Ein Repo, das seine Stories mit Jira abgleicht, es hat `jira.jsonc`,
-  exportiert keine Tickets: Nur Stories gehen nach Jira
 
 ## Die Stories aus den Tickets ableiten <a id="derive-the-stories-from-the-tickets"></a>
 
@@ -455,14 +429,12 @@ haben:
 - Eine angenommene Story in jeder Sprache mit einer vorläufigen Nummer
   schreiben, der nächsten freien in `stories`, in `000-index.md`
   eintragen und unter `Zahlt ein auf` jedes ihrer Tickets nennen
-- Eine neue Story erreicht Jira erst, wenn der Product Owner sie im Sync
-  freigibt, siehe [Die Stories mit Jira abgleichen](#sync-the-stories-with-jira)
 
 ## Jede Story im Takt ihrer Tickets halten <a id="keep-each-story-in-step-with-its-tickets"></a>
 
 Eine Story wird nicht geschätzt und nicht von Hand weitergezogen: Ihre
 Schätzung und ihr Status folgen den Tickets, die sie in ihrem Abschnitt
-`Tickets` verlinkt. `/gg-story` bringt vor jedem Sync jede Story des
+`Tickets` verlinkt. `/gg-story` bringt bei jedem Lauf jede Story des
 aktuellen Quartals in Takt:
 
 - **Schätzung** — die Summe der Schätzungen ihrer Tickets, in
@@ -486,27 +458,12 @@ aktuellen Quartals in Takt:
   `QS`, `done`; sie bleiben in jeder Sprache gleich
 - Das Ergebnis in jede Sprachfassung schreiben, Zahlen und Wörter in der
   Sprache der Fassung
-- Zeigen, was sich geändert hat, Story für Story. Eine Story, die in Jira
-  ist und bei der sich nur Schätzung oder Status geändert haben, geht ohne
-  Nachfrage nach Jira: `gg jira push` zieht den Vorgang entlang der
-  Status von `jira.jsonc` weiter, so wird eine Story, deren Tickets alle
-  fertig sind, auch in Jira geschlossen. Jeder Status einer Story braucht
-  dort einen Weg in `statuses`
+- Zeigen, was sich geändert hat, Story für Story
 
-## Die Stories mit Jira abgleichen <a id="sync-the-stories-with-jira"></a>
+## Den Plan im Repo halten <a id="keep-the-plan-in-the-repo"></a>
 
-- Nur User Stories gehen nach Jira; Tickets bleiben im Repo, und eine
-  Story verlinkt ihre Tickets
-- Der [Leitfaden Jira-Sync](jira-sync-guide.md) sagt, wie,
-  `/gg-story` führt ihn aus: Er bringt Schätzung und Status jeder Story
-  in Takt mit ihren Tickets, schlägt Stories für Tickets ohne Story vor,
-  zeigt, was auf jeder Seite neu ist oder sich geändert hat, arbeitet die Änderungen aus Jira in die Stories ein,
-  lässt den Product Owner freigeben, was nach Jira geht, und überträgt es
-  mit `gg jira push`
-- Den Sync startet der Product Owner oder die Projektleitung, nie ein
-  Entwickler
-- Eine neue Story bekommt den Schlüssel, den Jira ihr gibt, in ihren
-  Dateinamen, ihre Titelzeile und jeden Link auf sie
+- Stories und Tickets leben nur im Repo; es ist für beide die Quelle der
+  Wahrheit, kein Werkzeug außerhalb hält eine Kopie
 
 ## Die Design-Schichten nutzen <a id="use-the-design-layers"></a>
 
@@ -714,8 +671,8 @@ den Nutzer im Zweifel. Das ist die einzige Änderung an einem älteren
 Quartal.
 
 Lass den Rest, wo er geschrieben wurde: Themen, Entscheidungsdateien,
-abgeschlossene Tickets, Blog-Beiträge, Besprechungen, Prompts, Exporte und
-die Diagramme außer dem Zeitplan. Das neue Quartal beginnt ohne sie und
+abgeschlossene Tickets, Blog-Beiträge, Besprechungen, Prompts und die
+Diagramme außer dem Zeitplan. Das neue Quartal beginnt ohne sie und
 verlinkt sie im älteren Quartal, z. B.
 `../../2026-Q4/decisions/design-001.md`.
 
