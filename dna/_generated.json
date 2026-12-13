@@ -15,7 +15,7 @@
       "ecosystem": null,
       "resolvedVersion": null,
       "via": null,
-      "hash": "0x5c0920c6921b2a46"
+      "hash": "0xef52228a263f413c"
     }
   ],
   "claude": {
@@ -34,7 +34,7 @@
     },
     {
       "path": ".claude/skills/gg-plan-intro/SKILL.md",
-      "hash": "0x0d63c4bee4c9e72d"
+      "hash": "0x30620b2ce94b2d56"
     },
     {
       "path": ".claude/skills/gg-plan-report/SKILL.md",

@@ -6,7 +6,8 @@ description: Lists the planning skills of the project management repo and says w
 # The planning skills
 
 Print the list below, in this order — it is the order in which a project
-is planned.
+is planned — and after it the skills that the section on tools below names,
+if any.
 
 - `/gg-plan-requirements` — engineers the goals and requirements together
   with the user, one question at a time
