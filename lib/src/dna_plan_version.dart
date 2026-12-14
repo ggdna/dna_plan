@@ -9,4 +9,4 @@
 // coverage:ignore-file
 
 /// The version of the `dna_plan` package.
-const String dnaPlanVersion = '5.1.1';
+const String dnaPlanVersion = '6.0.0';
