@@ -76,6 +76,19 @@ void main() {
       );
       expect(read('README.md'), contains('(pm/en/2026-Q4/topics/timing.md)'));
 
+      // The user stories become the epics
+      expect(exists('$q4/epics/000-index.md'), isTrue);
+      expect(exists('$q4/epics/001-anna-sees-the-results.md'), isTrue);
+      expect(Directory('${root.path}/$q4/stories').existsSync(), isFalse);
+      expect(
+        read('$q4/plan.md'),
+        contains('[001](epics/001-anna-sees-the-results.md)'),
+      );
+      expect(
+        read('$q4/epics/001-anna-sees-the-results.md'),
+        contains('[plan](../plan.md)'),
+      );
+
       // A link to a folder that stays keeps its target
       expect(read('README.md'), contains('[pm/en](pm/en)'));
     });

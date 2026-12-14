@@ -45,8 +45,6 @@ root
 | | | | |-schedule.md
 | | | |-decisions
 | | | | |-000-index.md
-| | | |-exports
-| | | | |-2026-09-10-anna-sprint.csv
 | | | |-goals
 | | | | |-results-without-desktop-software.md
 | | | |-meetings
@@ -56,9 +54,9 @@ root
 | | | | |-anna.md
 | | | |-requirements
 | | | | |-results.md
-| | | |-stories
+| | | |-epics
 | | | | |-000-index.md
-| | | | |-abc-7-anna-sees-the-results.md
+| | | | |-007-anna-sees-the-results.md
 | | | |-team
 | | | | |-people.md
 | | | | |-roles.md
@@ -71,7 +69,6 @@ root
 | |-de
 | | |-2026-Q3
 | | | |-...
-|-jira.jsonc
 |-README.md
 |-README.de.md
 ```
@@ -90,8 +87,6 @@ root
   [Ein Quartal beginnen](#start-a-quarter)
 - `doc/<lang>/guides` und `doc/<lang>/templates` kommen aus den
   DNA-Schichten; bearbeite sie nie
-- `jira.jsonc` — die Einstellungen des Jira-Syncs, nur in einem Repo,
-  das seine Stories abgleicht
 - `README.md` nennt das Projekt und verlinkt das aktuelle Quartal, seine
   aktiven Ziele und seine Anforderungen
 - `architecture` — das Zielbild des Systems: `architecture.md` plus
@@ -105,8 +100,6 @@ root
   Quartals, siehe [Diagramme zeichnen](#draw-charts)
 - `decisions` — eine Datei pro Entscheidung, `000-index.md` listet sie,
   siehe [Topics, Entscheidungen und UX schreiben](#write-topics-decisions-and-ux)
-- `exports` — CSV-Dateien mit Tickets für Jira, siehe
-  [Tickets nach Jira exportieren](#export-tickets-to-jira)
 - `goals` — was das Projekt erreichen will und für wen; eine Datei pro
   Ziel, siehe unten
 - `meetings` — eine Datei pro Besprechung, siehe
@@ -118,12 +111,10 @@ root
   sind, siehe [Den Menschen berichten](#report-to-the-people)
 - `requirements` — was das Produkt tun oder sein muss; eine Datei pro
   Bereich, siehe unten
-- `stories` — eine Datei pro User Story, `000-index.md` listet sie
-  auf; eine Story verlinkt ihre Tickets und nimmt Schätzung und Status
+- `epics` — eine Datei pro Epic, `000-index.md` listet sie
+  auf; ein Epic verlinkt seine Tickets und nimmt Schätzung und Status
   von ihnen, siehe
-  [Jede Story im Takt ihrer Tickets halten](#keep-each-story-in-step-with-its-tickets);
-  nur Stories gehen nach Jira, siehe
-  [Die Stories mit Jira abgleichen](#sync-the-stories-with-jira)
+  [Jedes Epic im Takt seiner Tickets halten](#keep-each-epic-in-step-with-its-tickets)
 - `team` — wer am Projekt arbeitet und in welchen Rollen, siehe
   [Das Team kennen](#know-the-team)
 - `tickets` — eine Plan-Datei pro Ticket
@@ -251,8 +242,8 @@ root
 
 - Der Abschnittstitel ist der Vorname; die Dateinamen der Person
   verwenden ihn in Kleinbuchstaben und Kebab-Case: `anna`
-- `Areas` — worum sich die Person kümmert: Features, Themen, Repos. Der
-  Jira-Export ordnet Tickets darüber Personen zu
+- `Areas` — worum sich die Person kümmert: Features, Themen, Repos. Darüber
+  werden Tickets Personen zugeordnet
 - `Days per week` — wie viel der Woche die Person am Projekt arbeitet
 - `Jira` — der Name, unter dem Jira die Person kennt: der Benutzername auf
   Jira Data Center oder Server, z. B. `anna`, die Atlassian-Konto-ID auf
@@ -282,7 +273,7 @@ root
   nie von Interna wie Code, offenen Entscheidungen oder Schätzungen
 - Eine Person kann mehrere Rollen haben und daher unter mehreren
   aufgeführt sein; ihr Bericht deckt alle ab
-- Frage den Nutzer vor dem ersten Bericht oder Export nach dem Team; rate
+- Frage den Nutzer vor dem ersten Bericht nach dem Team; rate
   nie Personen oder Rollen
 - Halte in `team` nur Vornamen, Bereiche und Rollen fest, außerdem das
   Jira-Konto und die Git-Benutzernamen; keine Kontaktdaten
@@ -337,8 +328,7 @@ root
 - Benenne Ziele, Anforderungsbereiche, Themen, UX-Dateien,
   Architekturdateien und Diagramme nach ihrem Thema, in englischem
   Kebab-Case
-- Benenne Berichte `<name>.md` und Exporte
-  `<yyyy>-<mm>-<dd>-<name>-sprint.csv`, wobei `<name>` der Vorname in
+- Benenne Berichte `<name>.md`, wobei `<name>` der Vorname in
   Kleinbuchstaben und Kebab-Case ist
 - Behalte die englischen Dateinamen in jeder Sprache bei
 
@@ -398,9 +388,6 @@ root
   sind, damit jede Kopie für Werkzeuge lesbar bleibt
 - Halte alle Kopien inhaltlich und strukturell gleich; ein abgehakter
   Punkt in einem Bericht ist in allen abgehakt
-- Übersetze auch die Exporte: die Zusammenfassungen und Beschreibungen,
-  nie die Kopfzeile, die Schlüssel, die IDs oder die Namen, damit Jira
-  jeden davon importiert
 - Die Leitfäden und Vorlagen kommen in jeder Sprache aus den DNA-Schichten;
   übersetze oder bearbeite sie nie
 
@@ -415,57 +402,43 @@ root
   geändert hat, hängt es an und beginnt die Datei eines neuen Quartals mit
   den übernommenen offenen Punkten
 
-## Tickets nach Jira exportieren <a id="export-tickets-to-jira"></a>
+## Die Epics aus den Tickets ableiten <a id="derive-the-epics-from-the-tickets"></a>
 
-- Exportiere die nächsten Tickets einer Person als CSV-Datei, die Jira
-  importiert: `pm/<lang>/<quarter>/exports/<yyyy>-<mm>-<dd>-<name>-sprint.csv`
-- Der [Leitfaden Jira-Export](jira-export-guide.md) sagt, wie,
-  `/gg-plan-jira-export` führt es aus: Er ordnet die offenen Tickets ohne
-  Jira-Schlüssel über ihre Bereiche der Person zu, füllt einen Sprint
-  anhand der Schätzungen und schreibt die Datei
-- Die Person wird nur zum Zeitpunkt des Exports zugewiesen, nie in der
-  Ticket-Datei
-- Ein Repo, das seine Stories mit Jira abgleicht, es hat `jira.jsonc`,
-  exportiert keine Tickets: Nur Stories gehen nach Jira
-
-## Die Stories aus den Tickets ableiten <a id="derive-the-stories-from-the-tickets"></a>
-
-Die Stories schreibt der Product Owner; die KI schlägt sie aus den
-Tickets vor. `/gg-story` bietet das an, sobald Tickets noch keine Story
+Die Epics schreibt der Product Owner; die KI schlägt sie aus den
+Tickets vor. `/gg-epic` bietet das an, sobald Tickets noch kein Epic
 haben:
 
-- Die offenen Tickets des aktuellen Quartals finden, die keine Story in
-  ihrem Abschnitt `Tickets` verlinkt und die unter `Zahlt ein auf` keine
-  Story nennen. Fertige Tickets und Tickets mit `Keine Story` auslassen:
+- Die offenen Tickets des aktuellen Quartals finden, die kein Epic in
+  seinem Abschnitt `Tickets` verlinkt und die unter `Zahlt ein auf` kein
+  Epic nennen. Fertige Tickets und Tickets mit `Kein Epic` auslassen:
   Sie dienen einem technischen Ziel
 - Sie danach gruppieren, was ein Stakeholder am Ende bekommt: dasselbe
   Ziel, dieselben Anforderungen, derselbe Meilenstein, dieselbe Person,
   die es benutzt
-- Je Gruppe eine Story vorschlagen: einen Titel, der das Ergebnis aus
-  Sicht des Stakeholders beschreibt, den Text der Story, messbare
+- Je Gruppe ein Epic vorschlagen: einen Titel, der das Ergebnis aus
+  Sicht des Stakeholders beschreibt, den Text des Epics, messbare
   Akzeptanzkriterien aus den Tickets, was noch nicht darin ist, die
   Tickets mit ihrem Lead und die Schätzung, siehe
-  [Jede Story im Takt ihrer Tickets halten](#keep-each-story-in-step-with-its-tickets)
-- Eine Story passt in einen Sprint. Übersteigt ihre Schätzung, was das
-  Team in einem Sprint schafft, siehe `team/people.md`, ihre Teilung in
-  Stories vorschlagen, die jede für sich noch einen Mehrwert bringen;
-  nachfragen, wenn sich keine solche Teilung findet
+  [Jedes Epic im Takt seiner Tickets halten](#keep-each-epic-in-step-with-its-tickets)
+- Ein Epic bündelt mehrere Tickets und soll möglichst in einen Sprint
+  passen. Übersteigt seine Schätzung, was das Team in einem Sprint
+  schafft, siehe `team/people.md`, seine Teilung in Epics vorschlagen,
+  die jedes für sich noch einen Mehrwert bringen; nachfragen, wenn sich
+  keine solche Teilung findet
 - Die Vorschläge dem Product Owner einzeln zeigen; er nimmt jeden an,
   ändert ihn oder lehnt ihn ab. Nur Angenommenes schreiben
-- Eine angenommene Story in jeder Sprache mit einer vorläufigen Nummer
-  schreiben, der nächsten freien in `stories`, in `000-index.md`
-  eintragen und unter `Zahlt ein auf` jedes ihrer Tickets nennen
-- Eine neue Story erreicht Jira erst, wenn der Product Owner sie im Sync
-  freigibt, siehe [Die Stories mit Jira abgleichen](#sync-the-stories-with-jira)
+- Ein angenommenes Epic in jeder Sprache mit einer vorläufigen Nummer
+  schreiben, der nächsten freien in `epics`, in `000-index.md`
+  eintragen und unter `Zahlt ein auf` jedes seiner Tickets nennen
 
-## Jede Story im Takt ihrer Tickets halten <a id="keep-each-story-in-step-with-its-tickets"></a>
+## Jedes Epic im Takt seiner Tickets halten <a id="keep-each-epic-in-step-with-its-tickets"></a>
 
-Eine Story wird nicht geschätzt und nicht von Hand weitergezogen: Ihre
-Schätzung und ihr Status folgen den Tickets, die sie in ihrem Abschnitt
-`Tickets` verlinkt. `/gg-story` bringt vor jedem Sync jede Story des
+Ein Epic wird nicht geschätzt und nicht von Hand weitergezogen: Seine
+Schätzung und sein Status folgen den Tickets, die es in seinem Abschnitt
+`Tickets` verlinkt. `/gg-epic` bringt bei jedem Lauf jedes Epic des
 aktuellen Quartals in Takt:
 
-- **Schätzung** — die Summe der Schätzungen ihrer Tickets, in
+- **Schätzung** — die Summe der Schätzungen seiner Tickets, in
   Personentagen. Ein Ticket nennt seine Schätzung im Feld `Schätzung`
   seines Status; alte Tickets ohne dieses Feld ihre erwartete Dauer in
   `charts/schedule.md`. Noch nicht geschätzte Tickets folgen mit Namen,
@@ -474,39 +447,24 @@ aktuellen Quartals in Takt:
 - **Status** — bleibt, wie er ist, solange kein Ticket begonnen hat;
   bis dahin entscheidet die Definition of Ready, wenn das Repo eine
   führt. Sobald ein Ticket begonnen hat:
-  - alle Tickets sind fertig: die Story ist fertig
-  - alle Tickets sind im Review oder fertig: die Story ist im Review
-  - sonst: die Story ist in Arbeit
-- Ein Ticket, das wieder geöffnet wird, zieht seine Story zurück. Eine
+  - alle Tickets sind fertig: das Epic ist fertig
+  - alle Tickets sind im Review oder fertig: das Epic ist im Review
+  - sonst: das Epic ist in Arbeit
+- Ein Ticket, das wieder geöffnet wird, zieht sein Epic zurück. Eine
   Zeile in `Tickets` ohne Ticket-Datei zählt als Ticket, das noch nicht
   begonnen hat
 - Den Status eines Tickets aus dem Feld `Status` seiner Statustabelle
   lesen oder aus `done` in `charts/schedule.md`. Die Statuswerte nehmen,
-  die das Repo für Stories und Tickets schon benutzt, z. B. `in Arbeit`,
+  die das Repo für Epics und Tickets schon benutzt, z. B. `in Arbeit`,
   `QS`, `done`; sie bleiben in jeder Sprache gleich
 - Das Ergebnis in jede Sprachfassung schreiben, Zahlen und Wörter in der
   Sprache der Fassung
-- Zeigen, was sich geändert hat, Story für Story. Eine Story, die in Jira
-  ist und bei der sich nur Schätzung oder Status geändert haben, geht ohne
-  Nachfrage nach Jira: `gg jira push` zieht den Vorgang entlang der
-  Status von `jira.jsonc` weiter, so wird eine Story, deren Tickets alle
-  fertig sind, auch in Jira geschlossen. Jeder Status einer Story braucht
-  dort einen Weg in `statuses`
+- Zeigen, was sich geändert hat, Epic für Epic
 
-## Die Stories mit Jira abgleichen <a id="sync-the-stories-with-jira"></a>
+## Den Plan im Repo halten <a id="keep-the-plan-in-the-repo"></a>
 
-- Nur User Stories gehen nach Jira; Tickets bleiben im Repo, und eine
-  Story verlinkt ihre Tickets
-- Der [Leitfaden Jira-Sync](jira-sync-guide.md) sagt, wie,
-  `/gg-story` führt ihn aus: Er bringt Schätzung und Status jeder Story
-  in Takt mit ihren Tickets, schlägt Stories für Tickets ohne Story vor,
-  zeigt, was auf jeder Seite neu ist oder sich geändert hat, arbeitet die Änderungen aus Jira in die Stories ein,
-  lässt den Product Owner freigeben, was nach Jira geht, und überträgt es
-  mit `gg jira push`
-- Den Sync startet der Product Owner oder die Projektleitung, nie ein
-  Entwickler
-- Eine neue Story bekommt den Schlüssel, den Jira ihr gibt, in ihren
-  Dateinamen, ihre Titelzeile und jeden Link auf sie
+- Epics und Tickets leben nur im Repo; es ist für beide die Quelle der
+  Wahrheit, kein Werkzeug außerhalb hält eine Kopie
 
 ## Die Design-Schichten nutzen <a id="use-the-design-layers"></a>
 
@@ -532,7 +490,7 @@ aktuellen Quartals in Takt:
 
 ## Ein Ticket planen <a id="plan-a-ticket"></a>
 
-Die Tickets legen die Entwickler an, die Stories der Product Owner. Ein
+Die Tickets legen die Entwickler an, die Epics der Product Owner. Ein
 Ticket sagt, wie ein Ziel erreicht wird, auch ein technisches. Es muss
 kein lieferbares Inkrement bauen, und sein Entwickler darf es selbst
 abnehmen.
@@ -560,10 +518,10 @@ Sammle die offenen Fragen; kläre sie mit dem Nutzer vor der Umsetzung.
 Verlinke die Ziele, Anforderungen, Meilensteine, Entscheidungen und
 Themen, auf denen der Plan beruht.
 
-Zeige nach dem Anlegen des Tickets die aktuellen Stories und lass den
-Nutzer die wählen, auf die das Ticket einzahlt, oder `Keine Story`.
+Zeige nach dem Anlegen des Tickets die aktuellen Epics und lass den
+Nutzer das wählen, auf das das Ticket einzahlt, oder `Kein Epic`.
 Schreibe die Wahl unter `Zahlt ein auf` und trage das Ticket in den
-Abschnitt `Tickets` der gewählten Story ein.
+Abschnitt `Tickets` des gewählten Epics ein.
 
 Lass den Nutzer den Plan prüfen und überarbeite ihn, bis er ihn bestätigt.
 
@@ -571,7 +529,7 @@ Lass den Nutzer den Plan prüfen und überarbeite ihn, bis er ihn bestätigt.
 
 - Lege `pm/<lang>/<quarter>/tickets/<nnn>-<title>.md` an: die nächste
   freie dreistellige Nummer des Ordners, den Titel in englischem
-  Kebab-Case, ohne Prefix. Stories und Tickets werden getrennt gezählt
+  Kebab-Case, ohne Prefix. Epics und Tickets werden getrennt gezählt
 - Verwende diese Abschnitte in dieser Reihenfolge:
 
 ```markdown
@@ -599,7 +557,7 @@ Lass den Nutzer den Plan prüfen und überarbeite ihn, bis er ihn bestätigt.
 - ⬜ Das Ticket wurde mit Kollegen besprochen
 - ⬜ Alle wichtigen Bestandteile sind vorhanden: Aufgabe, Lead,
   Akzeptanzkriterien, Arbeitsschritte, Zahlt ein auf
-- ⬜ Das Ticket ist einer Story zugeordnet, oder `Keine Story` ist gewählt
+- ⬜ Das Ticket ist einem Epic zugeordnet, oder `Kein Epic` ist gewählt
 
 ## Akzeptanzkriterien
 
@@ -623,8 +581,8 @@ Lass den Nutzer den Plan prüfen und überarbeite ihn, bis er ihn bestätigt.
   - <Ziel>
 - Meilensteine
   - <Meilenstein>
-- Stories
-  - [<Nummer>](../stories/<Datei>.md): <Titel der Story>
+- Epics
+  - [<Nummer>](../epics/<Datei>.md): <Titel des Epics>
 
 ## Fragen
 
@@ -633,9 +591,9 @@ Lass den Nutzer den Plan prüfen und überarbeite ihn, bis er ihn bestätigt.
 
 - **Status** — nicht begonnen, in Arbeit, im Review oder fertig, z. B.
   `Todo`, `In Arbeit`, `QS`, `Done`; die Werte, die das Repo wählt,
-  bleiben in jeder Sprache gleich. Die Entwickler setzen ihn, nie die KI; Status und Schätzung der
-  Story folgen ihm, siehe
-  [Jede Story im Takt ihrer Tickets halten](#keep-each-story-in-step-with-its-tickets)
+  bleiben in jeder Sprache gleich. Die Entwickler setzen ihn, nie die KI; Status und Schätzung des
+  Epics folgen ihm, siehe
+  [Jedes Epic im Takt seiner Tickets halten](#keep-each-epic-in-step-with-its-tickets)
 - **Schätzung** — in Personentagen, `offen`, bis geschätzt ist. Frage sie
   im Review des Tickets ab, sobald es komplett spezifiziert ist, nie beim
   Anlegen
@@ -652,8 +610,8 @@ Lass den Nutzer den Plan prüfen und überarbeite ihn, bis er ihn bestätigt.
 - **Arbeitsschritte** — eine Checkbox-Liste im Imperativ; ein Schritt hat
   kein eigenes Ticket
 - **Betroffene Repos** — nur, wenn das Ticket Code-Repos ändert
-- **Stories** — die Story, auf die das Ticket einzahlt, oder
-  `Keine Story` für ein Ticket, das einem technischen Ziel dient
+- **Epics** — das Epic, auf das das Ticket einzahlt, oder
+  `Kein Epic` für ein Ticket, das einem technischen Ziel dient
 - **Fragen** — nur, wenn es welche gibt
 - Halte den Plan kurz; schreibe mehr nur bei komplexen Tickets
 - Brich Zeilen bei 80 Zeichen um
@@ -714,8 +672,8 @@ den Nutzer im Zweifel. Das ist die einzige Änderung an einem älteren
 Quartal.
 
 Lass den Rest, wo er geschrieben wurde: Themen, Entscheidungsdateien,
-abgeschlossene Tickets, Blog-Beiträge, Besprechungen, Prompts, Exporte und
-die Diagramme außer dem Zeitplan. Das neue Quartal beginnt ohne sie und
+abgeschlossene Tickets, Blog-Beiträge, Besprechungen, Prompts und die
+Diagramme außer dem Zeitplan. Das neue Quartal beginnt ohne sie und
 verlinkt sie im älteren Quartal, z. B.
 `../../2026-Q4/decisions/design-001.md`.
 
