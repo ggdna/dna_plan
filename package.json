@@ -1,6 +1,6 @@
 {
   "name": "@ggdna/dna-plan",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "description": "DNA layer: how a project is planned - the structure of a project management repo, its goals, requirements, team, reports, tickets, user stories and quarters",
   "keywords": [
     "dna",

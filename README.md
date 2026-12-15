@@ -10,10 +10,13 @@ repo and the seven layers of product design.
   planned in one folder per language and quarter, `pm/<lang>/<yyyy>-Q<n>`,
   and what still holds is copied into the next quarter; and how tickets and
   quarters are planned in it. A ticket file `<nnn>-<title>.md` has a task,
-  a status table with status and estimate, a definition of ready that
-  lists only the open points, acceptance criteria, `Not yet`, work steps
-  as checkboxes and the epic it contributes to. `dna_gg`'s ticket workflow reads
-  it when present
+  a status table with status, estimate and labels, a definition of ready
+  that lists only the open points, acceptance criteria, `Not yet`, work
+  steps as checkboxes and the epic it contributes to; headings that hold
+  nothing are left out. The AI proposes the labels and an estimate when
+  a ticket is created. A ticket with code is finished when it is
+  published: its status is set to done afterwards, and its epic follows.
+  `dna_gg`'s ticket workflow reads the guide when present
 - `dna/doc/en/guides/requirements-guide.md` — how the requirements are engineered
   together with the user, before any ticket
 - `dna/doc/en/guides/schedule-guide.md` — how the requirements are cut into
@@ -25,13 +28,20 @@ repo and the seven layers of product design.
   in `pm/<lang>/<yyyy>-Q<n>/reports`, with points to tick once they are communicated
 - Epics: each epic takes its estimate and its status from its
   tickets, and epics are proposed for tickets that have none
-  (`dna/doc/en/guides/pm-repo-guide.md`). Epics and tickets stay in
+  (`dna/doc/en/guides/pm-repo-guide.md`). Developers write the tickets;
+  only the project management, the Product Owner or the project lead,
+  creates epics and changes their text. Epics and tickets stay in
   the repo
+- Labels: tickets are grouped by labels, without an epic. The catalogue
+  is `pm/<lang>/<yyyy>-Q<n>/labels.md`; every PM repo starts with `bug`,
+  `kritisch`, `nice-to-have`, `devops`, `next-sprint` and
+  `current-sprint`, and a ticket names its labels in the row `Labels` of
+  its status table
 - Skills: `/gg-plan-intro` lists the planning skills and names the next
   step, `/gg-plan-requirements` runs the requirements engineering,
   `/gg-plan-schedule` the time plan, `/gg-plan-report` the reports and
   `/gg-epic` the epics: estimate and status from the tickets, new
-  epics from tickets without one
+  epics from tickets without one, proposed to the project management
 
 A PM repo keeps every file in each of its languages, set by the variable
 `dnaLanguages` of `dna_translate` (default `en`, e.g. `en,de,fa`). The
@@ -81,8 +91,12 @@ A consuming repo replaces a tagged section with a sidecar
 | `dna/dot-claude/skills/gg-plan-intro/SKILL.md` | `@tools`              | Keep the plan in the repo |
 
 `@tools` says that epics and tickets stay in the repo; a layer that
-connects a tool outside the repo replaces it in both files, together
-with `dna/dot-claude/skills/gg-epic/SKILL.md`.
+connects a tool outside the repo replaces it in both files. `/gg-epic`
+stays as it is: such a layer adds a skill of its own.
+
+Every other section carries a tag too and is replaced the same way,
+e.g. `@who` (Know who writes epics and tickets), `@labels` (Group
+tickets by labels) and `@finish` (Finish a ticket).
 
 Keep the heading of a replaced section: other guides link to it. Example
 `dna/doc/en/guides/pm-repo-guide.overrides.md`:

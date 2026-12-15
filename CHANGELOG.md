@@ -1,5 +1,32 @@
 # Changelog
 
+## 6.1.0 - 2026-12-15
+
+### Added
+
+- Labels: tickets are grouped by labels without an epic. The catalogue
+`labels.md` of the quarter starts with `bug`, `kritisch`, `nice-to-have`,
+`devops`, `next-sprint` and `current-sprint`; a ticket and an epic name
+their labels in the row `Labels` of the status table (section `@labels`)
+- Propose the labels of a ticket whenever it is created: existing ones
+that fit, else a new one, or the existing label similar to its name
+- Finish a ticket with code when it is published: ask which ticket file
+the published work implements, set it to done in every language copy and
+bring its epic in step (section `@finish`)
+- Say who writes what: developers the tickets, the project management
+the epics and their text; a developer changes only the estimate, the
+status and the rows of the section `Tickets` of an epic (section `@who`)
+
+### Changed
+
+- Propose an estimate in person days when a ticket is created; nobody
+has to estimate, and the definition of ready no longer asks for one
+- Leave out headings under which nothing stands in epic and ticket
+files, instead of placeholders
+- `/gg-epic` proposes epics to the project management and writes none
+for a developer; it keeps the rows of the section `Tickets` of an epic
+in step with its tickets
+
 ## 6.0.0 - 2026-12-14
 
 ## 5.1.1 - 2026-12-10

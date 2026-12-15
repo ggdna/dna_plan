@@ -63,6 +63,7 @@ root
 | | | | |-2026-09-10-cdm-1317-infrastructure-discovery-server.md
 | | | |-topics
 | | | |-ux
+| | | |-labels.md
 | | |-2026-Q4
 | | | |-...
 | |-de
@@ -116,6 +117,8 @@ root
 - `topics` — one file per product topic: the problem space, see below
 - `ux` — the accepted statements about the product's surface and flows,
   see below
+- `labels.md` — the labels the tickets are grouped by, one section per
+  label, see [Group tickets by labels](#group-tickets-by-labels)
 - Planning files that span the quarter, such as `plan.md`,
   `next-steps.md` or `milestones.md`, lie at the top of the quarter folder
   and are copied into the next quarter while they hold
@@ -381,10 +384,29 @@ root
   collects what changed for the roles and areas of the person, appends it
   and starts the file of a new quarter with the open points carried over
 
+## Know who writes epics and tickets
+
+- The developers create and change the tickets
+- The project management creates the epics and changes their text: the
+  Product Owner or the project lead, see `team/roles.md`. Nobody else
+  does
+- A developer may bring an epic in step with its tickets, its estimate,
+  its status and the rows of its section `Tickets`, and nothing else,
+  see
+  [Keep each epic in step with its tickets](#keep-each-epic-in-step-with-its-tickets)
+- A developer who wants to group tickets gives them a label instead of
+  creating an epic, see
+  [Group tickets by labels](#group-tickets-by-labels)
+- This is a rule the team keeps; no tool enforces it. The AI keeps it
+  for the person it works for: `team/roles.md` says who the project
+  management is; ask when the user is not named there
+
 ## Derive the epics from the tickets
 
-The Product Owner writes the epics; the AI proposes them from the
-tickets. `/gg-epic` offers it whenever tickets have no epic yet:
+The project management writes the epics; the AI proposes them from the
+tickets, see
+[Know who writes epics and tickets](#know-who-writes-epics-and-tickets).
+`/gg-epic` offers it whenever tickets have no epic yet:
 
 - Find the open tickets of the current quarter that no epic links in
   its section `Tickets` and that name no epic under `Contributes to`.
@@ -402,17 +424,24 @@ tickets. `/gg-epic` offers it whenever tickets have no epic yet:
   does in one sprint, see `team/people.md`, propose to split it into
   epics that each still bring value on their own; ask when no such
   split is found
-- Show the proposals to the Product Owner one at a time; they accept,
-  change or reject each one. Write only what they accepted
+- Show the proposals to the project management one at a time; they
+  accept, change or reject each one. Write only what they accepted
+- For a developer, write no epic: show the proposals as a list to take
+  to the project management, and propose a label for each group in the
+  meantime, see [Group tickets by labels](#group-tickets-by-labels)
 - Write an accepted epic in every language with a preliminary number,
   the next free one in `epics`, add it to `000-index.md`, and name it
   under `Contributes to` of each of its tickets
+- Leave out a heading of the epic under which nothing stands, instead
+  of writing a placeholder such as `None assigned yet`; add it once it
+  has content
 
 ## Keep each epic in step with its tickets
 
 An epic is not estimated and not moved by hand: its estimate and its
-status follow the tickets it links in its section `Tickets`. `/gg-epic`
-brings every epic of the current quarter in step on every run:
+status follow its tickets, the ones it links in its section `Tickets`
+and the ones that name it under `Contributes to`. `/gg-epic` brings
+every epic of the current quarter in step on every run:
 
 - **Estimate** — the sum of the estimates of its tickets, in person
   days. A ticket gives its estimate in the field `Estimate` of its
@@ -435,6 +464,68 @@ brings every epic of the current quarter in step on every run:
 - Write the result into every language copy, the numbers and words in
   the language of the copy
 - Show what changed, epic by epic
+- The rows of the section `Tickets` follow the tickets too: add the row
+  of a ticket that names the epic under `Contributes to`, and update a
+  row when its ticket changes its title or its lead
+- Everyone may run this, developers too: the estimate, the status and
+  the rows of `Tickets` are the only parts of an epic a developer
+  changes
+
+## Group tickets by labels
+
+- A label groups tickets across the epics, e.g. all bugs or everything
+  of the running sprint. Developers group their tickets by labels,
+  without creating an epic
+- `pm/<lang>/<quarter>/labels.md` is the catalogue of the labels: one
+  section per label with one line that says when it is used. Every PM
+  repo starts with these labels; add the ones the project needs:
+
+```markdown
+# Labels
+
+## bug
+
+The ticket fixes something that is broken.
+
+## kritisch
+
+The ticket cannot wait: it blocks users or other work.
+
+## nice-to-have
+
+The ticket is wanted, but the product works without it.
+
+## devops
+
+The ticket changes build, pipeline, deployment or infrastructure.
+
+## next-sprint
+
+The ticket is planned for the sprint after the running one.
+
+## current-sprint
+
+The ticket is worked on in the running sprint.
+```
+
+- Name a label in lower case, its words joined by hyphens, without
+  spaces, e.g. `nice-to-have`. The name is the same in every language;
+  only its line is translated
+- A ticket names its labels in the row `Labels` of its status table,
+  separated by commas, e.g. `bug, kritisch`; an epic does the same.
+  Without a label the value stays empty
+- Use only labels of the catalogue: a new label goes into `labels.md`
+  first
+- `current-sprint` and `next-sprint` are set and removed by hand:
+  nothing moves them when a sprint starts or ends
+- Whenever a ticket is created, propose its labels: one or more labels
+  of the catalogue that fit the ticket
+- If none fits, propose a new label and suggest its name. If the
+  catalogue holds a label similar to that name, propose that one
+  instead of a new one
+- The user confirms, changes or rejects the proposal. Write the
+  confirmed labels into the row `Labels` of every language copy, and a
+  new label with its line into `labels.md` of every language
 
 ## Keep the plan in the repo
 
@@ -464,7 +555,9 @@ brings every epic of the current quarter in step on every run:
 
 ## Plan a ticket
 
-The developers create the tickets; the Product Owner creates the epics.
+The developers create and change the tickets; the project management
+creates the epics, see
+[Know who writes epics and tickets](#know-who-writes-epics-and-tickets).
 A ticket says how a goal is reached, a technical goal included. It need
 not build a deliverable increment, and its developer may sign it off.
 
@@ -488,10 +581,17 @@ Collect the open questions; decide them with the user before implementing.
 Link the goals, requirements, milestones, decisions and topics the plan
 rests on.
 
+Propose an estimate in person days and let the user confirm or change
+it. Nobody has to estimate: the estimate may stay `open`.
+
+Propose the labels of the ticket and let the user confirm them, see
+[Group tickets by labels](#group-tickets-by-labels).
+
 After creating the ticket, show the current epics and let the user
 choose the one the ticket contributes to, or `No epic`. Write the choice
 under `Contributes to` and add the ticket to the section `Tickets` of the
-chosen epic.
+chosen epic. That row brings the epic in step with its tickets; change
+nothing else of the epic.
 
 Let the user review the plan and revise it until they confirm it.
 
@@ -518,12 +618,12 @@ Let the user review the plan and revise it until they confirm it.
 | Lead: | <lead> |
 | Support: | <who works or spars on a step, not the lead> |
 | Sign-off: | <who signs the ticket off> |
-| Estimate: | open |
+| Estimate: | <person days, or open> |
+| Labels: | <label>, <label> |
 | Source: | <who asked for it, date> |
 
 ## DoR
 
-- ⬜ An estimate in person days is in the field `Estimate`
 - ⬜ The ticket was discussed with colleagues
 - ⬜ All important parts are there: task, lead, acceptance criteria, work
   steps, contributes to
@@ -559,16 +659,23 @@ Let the user review the plan and revise it until they confirm it.
 - <Question>
 ```
 
+- The template lists every possible section. Leave out a heading under
+  which nothing stands, a group of `Contributes to` included, instead
+  of writing a placeholder such as `None assigned yet` or `-`; add it
+  once it has content
 - **Status** — not started, in progress, in review or done, e.g. `Todo`,
   `In progress`, `Review`, `Done`; the values the repo picks stay the
-  same in every language. The developers set it, never the AI; the status and the
-  estimate of the epic follow it, see
+  same in every language. The developers set it; the AI sets it only to
+  finish a ticket, see [Finish a ticket](#finish-a-ticket). The status
+  and the estimate of the epic follow it, see
   [Keep each epic in step with its tickets](#keep-each-epic-in-step-with-its-tickets)
-- **Estimate** — in person days, `open` until it is estimated. Ask for it
-  in the review of the ticket, once the ticket is fully specified, never
-  when it is created
+- **Estimate** — in person days, `open` while there is none. Nobody has
+  to estimate: when the ticket is created, the AI proposes an estimate,
+  and the user confirms it, changes it or leaves it `open`
+- **Labels** — the labels of the ticket, separated by commas, see
+  [Group tickets by labels](#group-tickets-by-labels)
 - **DoR** — the definition of ready lists only the open points: remove a
-  point once it is met. Under the third point, name each missing part as
+  point once it is met. Under the second point, name each missing part as
   a point of its own, e.g. `- ⬜ Acceptance criteria are missing`. Without
   open points the section goes away: a ticket without `DoR` is ready for
   implementation. Write `⬜`, not checkboxes, which Markdown previews
@@ -600,6 +707,28 @@ Let the user review the plan and revise it until they confirm it.
 - Reference the plan from the blog post that closes the ticket
 - Keep the file: the plan documents why things are the way they are
 
+## Finish a ticket
+
+- A ticket with code is finished when its work is published with
+  `gg do publish`, not earlier
+- After the publish, ask the user which ticket file the published work
+  implements, and propose the best match: by what was published, its
+  repos and the tickets in progress or in review. If it implements
+  none, change nothing
+- Set the status of that file to the done value of the repo, e.g.
+  `Done`, in every language copy
+- Then bring its epic in step, see
+  [Keep each epic in step with its tickets](#keep-each-epic-in-step-with-its-tickets):
+  an epic is finished when all its tickets are
+- A ticket without code is finished by hand: its developer sets the
+  status to done
+- Do for every finished ticket what
+  [Keep the plan alive](#keep-the-plan-alive) says about its
+  requirements and the schedule
+- Commit the change the way the repo commits. If this guide names a
+  tool outside the repo that follows the plan, update it as that
+  section says
+
 ## Plan the time
 
 - A time plan is optional; make one when the user wants it or names a
@@ -624,6 +753,7 @@ Copy what still holds from the previous quarter:
 | `goals`              | the `proposed` and `active` goals               |
 | `requirements`       | per area, the requirements not `done`/`dropped` |
 | `team`               | everything                                      |
+| `labels.md`          | everything                                      |
 | `architecture`       | everything                                      |
 | `ux`                 | everything                                      |
 | `decisions`          | `000-index.md` without the superseded decisions |
