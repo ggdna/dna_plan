@@ -15,7 +15,8 @@ if any.
   and draws the time plan as a Gantt chart, optionally against a target
   date
 - `/gg-epic` — takes the estimate and status of each epic from
-  its tickets and proposes epics for tickets that have none
+  its tickets and proposes epics for tickets that have none, for the
+  project management to decide
 - `/gg-plan-report` — collects what each person needs to hear into their
   quarterly report, as points to tick off
 
@@ -36,7 +37,11 @@ next step:
   `/gg-plan-requirements`
 - Requirements, no schedule, and the user wants a time plan or names a
   target date → `/gg-plan-schedule`
-- Requirements accepted → plan the tickets
+- Requirements accepted → plan the tickets; each new ticket gets a
+  proposal for its labels and its estimate
+- The work of a ticket was published → finish the ticket as the
+  [PM repo guide](../../../doc/en/guides/pm-repo-guide.md#finish-a-ticket)
+  says
 - Tickets that changed their status or estimate, or tickets no epic
   links → `/gg-epic`
 - Changes since the newest report point, or no report for the current
