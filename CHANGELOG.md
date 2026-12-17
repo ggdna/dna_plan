@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- A section `@pushed` "After a ticket is pushed" in the guide of the
+project management repo, right before `@finish`: once the branch that
+holds a new or changed epic or ticket is pushed, nothing more is to do
+for the plan. A layer that connects a tool outside the repo replaces it
+
 ## 6.1.0 - 2026-12-15
 
 ### Added
