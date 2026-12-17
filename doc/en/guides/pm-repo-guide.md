@@ -707,6 +707,14 @@ Let the user review the plan and revise it until they confirm it.
 - Reference the plan from the blog post that closes the ticket
 - Keep the file: the plan documents why things are the way they are
 
+## After a ticket is pushed
+
+- Once the branch that holds a new or changed epic or ticket is pushed,
+  nothing more is to do for the plan: it lives in the repo and reaches
+  the main branch with its branch
+- A layer that connects a tool outside the repo replaces this section
+  and says what follows the push
+
 ## Finish a ticket
 
 - A ticket with code is finished when its work is published with
