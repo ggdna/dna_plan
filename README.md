@@ -88,11 +88,14 @@ A consuming repo replaces a tagged section with a sidecar
 | ---------------------------------------------- | --------------------- | ------------------------- |
 | `dna/doc/en/guides/pm-repo-guide.md`           | `@write-requirements` | Write the requirements    |
 | `dna/doc/en/guides/pm-repo-guide.md`           | `@tools`              | Keep the plan in the repo |
+| `dna/doc/en/guides/pm-repo-guide.md`           | `@pushed`             | After a ticket is pushed  |
 | `dna/dot-claude/skills/gg-plan-intro/SKILL.md` | `@tools`              | Keep the plan in the repo |
 
 `@tools` says that epics and tickets stay in the repo; a layer that
 connects a tool outside the repo replaces it in both files. `/gg-epic`
-stays as it is: such a layer adds a skill of its own.
+stays as it is: such a layer adds a skill of its own. `@pushed` says
+that nothing follows the push of a branch with a new or changed ticket;
+such a layer replaces it with what its tool needs then.
 
 Every other section carries a tag too and is replaced the same way,
 e.g. `@who` (Know who writes epics and tickets), `@labels` (Group

@@ -15,7 +15,7 @@
       "ecosystem": null,
       "resolvedVersion": null,
       "via": null,
-      "hash": "0x1c18aa043d6cf105"
+      "hash": "0x715ddacb878c7c48"
     }
   ],
   "claude": {
@@ -58,7 +58,7 @@
     },
     {
       "path": "doc/de/guides/pm-repo-guide.md",
-      "hash": "0x8c0bc80efa7ec8f5"
+      "hash": "0x82d9d3a2043ae940"
     },
     {
       "path": "doc/de/guides/report-guide.md",
@@ -74,7 +74,7 @@
     },
     {
       "path": "doc/en/guides/pm-repo-guide.md",
-      "hash": "0xb3680f4819385c54"
+      "hash": "0x0620eeeb819cbc21"
     },
     {
       "path": "doc/en/guides/report-guide.md",
@@ -90,7 +90,7 @@
     },
     {
       "path": "doc/fa/guides/pm-repo-guide.md",
-      "hash": "0x6fcf91e7113ed899"
+      "hash": "0xad6df41cc01dd396"
     },
     {
       "path": "doc/fa/guides/report-guide.md",

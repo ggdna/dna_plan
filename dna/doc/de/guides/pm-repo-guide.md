@@ -749,6 +749,14 @@ Lass den Nutzer den Plan prüfen und überarbeite ihn, bis er ihn bestätigt.
 - Behalte die Datei: Der Plan dokumentiert, warum die Dinge so sind, wie
   sie sind
 
+## @pushed Nachdem ein Ticket gepusht ist <a id="after-a-ticket-is-pushed"></a>
+
+- Sobald der Branch gepusht ist, der ein neues oder geändertes Epic oder
+  Ticket enthält, ist für den Plan nichts weiter zu tun: Er liegt im
+  Repo und kommt mit seinem Branch auf den Hauptzweig
+- Eine Schicht, die ein Werkzeug außerhalb des Repos anbindet, ersetzt
+  diesen Abschnitt und sagt, was auf den Push folgt
+
 ## @finish Ein Ticket abschließen <a id="finish-a-ticket"></a>
 
 - Ein Ticket mit Code ist abgeschlossen, wenn seine Arbeit mit
